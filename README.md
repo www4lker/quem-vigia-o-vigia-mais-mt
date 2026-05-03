@@ -100,7 +100,6 @@ Os conceitos teóricos usados na página 3 (Harvey, Zuboff, Patel/Moore, Ferdina
 index.html       — Página 1: O que o sistema faz e como afeta populações negras e pobres
 pagina2.html     — Página 2: A lei que criou o programa e seus cinco pontos cegos
 pagina3.html     — Página 3: Por que sistemas que não funcionam continuam crescendo — teoria e tensões
-gerar-qr.html    — Gerador local de QR code (rode no navegador após publicar)
 relatorio_osint_vigia_mais_mt.xml  — Base factual completa em formato estruturado
 README.md        — Este documento
 ```
@@ -153,6 +152,42 @@ README.md        — Este documento
 - Michel Foucault — genealogia da vigilância (*Surveiller et Punir*, 1975)
 
 ---
+
+## Metodologia e ferramentas utilizadas
+
+Este projeto foi produzido com assistência significativa de ferramentas de inteligência artificial. A transparência sobre isso é parte da integridade metodológica que o projeto reivindica para outros.
+
+### Claude (Anthropic — claude.ai)
+
+Usado para:
+- Análise crítica do documento original sobre o Vigia Mais MT (identificação de alegações não sustentadas, conflação entre capacidade declarada e real, aplicação imprópria de teorias)
+- Análise de documentos primários: ARP 004/2025/SESP-MT (PDF do Diário Oficial), política de privacidade da FacePass, Lei 11.766/2022, dissertação UFC 2024
+- Construção do relatório OSINT estruturado em XML
+- Redação integral das três páginas HTML
+- Redação deste README
+
+**Implicação epistêmica:** Claude pode alucinar referências, confundir datas, e produzir análises que parecem sólidas mas contêm erros. Todas as alegações classificadas como "verificadas" foram conferidas pelo pesquisador humano nas fontes primárias indicadas. As alegações classificadas como "plausíveis mas não comprovadas" permanecem nessa categoria precisamente porque a verificação independente não foi possível.
+
+### Perplexity AI
+
+Usado para três blocos de pesquisa web estruturada, com prompts cuidadosamente redigidos para distinguir tipos de evidência:
+1. Arquitetura contratual real do programa (hardware, software, valores, fornecedores)
+2. Evidências empíricas de viés racial e prisões indevidas no Brasil
+3. Marco regulatório aplicável (LGPD, Portaria MJSP 961/2025, jurisprudência STF/STJ)
+
+Os resultados foram analisados e criticados — incluindo a identificação de alegações que o Perplexity retornou sem suporte adequado.
+
+**Implicação epistêmica:** Resultados de pesquisa web automatizada têm vieses de ranqueamento, podem retornar fontes de advocacy como neutras, e têm data de corte de conhecimento. Cada resultado relevante foi rastreado à fonte primária antes de incorporação.
+
+### Gemini (Google)
+
+Mencionado como alternativa quando créditos do Perplexity se esgotaram no terceiro bloco de pesquisa. O terceiro bloco foi conduzido no modo Pro Search do Perplexity — Gemini não foi efetivamente utilizado nesta pesquisa.
+
+---
+
+### Por que declarar isso importa
+
+Um projeto que questiona a opacidade algorítmica de um sistema de vigilância pública e não declara suas próprias ferramentas algorítmicas seria — no mínimo — inconsistente. A diferença entre o uso de IA neste projeto e o uso de IA no Vigia Mais MT não é a ferramenta: é a transparência sobre ela, o controle humano sobre as decisões, e a possibilidade de auditoria e contestação pública de cada alegação produzida.
 
 ## O que ainda falta verificar
 
