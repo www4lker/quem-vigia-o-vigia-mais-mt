@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Essa câmera te conhece. Você não conhece ela.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111110;--bg2:#1a1918;--bg3:#222120;--text:#e8e3db;--muted:#888480;--red:#e03030;--amber:#e07820;--green:#3aaa6a;--border:#2e2c2a}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-weight:300;line-height:1.7;font-size:16px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.012) 2px,rgba(255,255,255,.012) 3px);pointer-events:none;z-index:0}
+section{position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 1.25rem 3rem;position:relative;overflow:hidden}
+.hero-eye{position:absolute;top:0;left:0;right:0;height:55%;display:flex;align-items:center;justify-content:center}
+.eye-svg{width:min(280px,80vw);opacity:.06}
+.rec{position:absolute;top:1.5rem;right:1.25rem;display:flex;align-items:center;gap:.4rem;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+.rec-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:1rem}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,10vw,4.5rem);font-weight:900;line-height:.95;letter-spacing:-.01em;margin-bottom:1.5rem}
+.hero h1 .hl{color:var(--red)}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:36ch;margin-bottom:2rem;line-height:1.65}
+.scroll-hint{display:flex;align-items:center;gap:.5rem;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.section{padding:3.5rem 1.25rem;border-top:1px solid var(--border)}
+.section-tag{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:.75rem}
+.section h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.9rem,7vw,3rem);line-height:1;margin-bottom:1.25rem}
+p{margin-bottom:1rem;max-width:64ch}
+p:last-child{margin-bottom:0}
+strong{font-weight:500}
+.big-stat{background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--red);padding:1.5rem 1.25rem;margin:1.75rem 0}
+.big-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(3.5rem,14vw,6rem);line-height:1;color:var(--red)}
+.big-label{font-size:.85rem;color:var(--muted);margin-top:.3rem;line-height:1.45}
+.bar-chart{margin:1.75rem 0}
+.bar-item{margin-bottom:1.1rem}
+.bar-label{font-size:.82rem;margin-bottom:.35rem;display:flex;justify-content:space-between;align-items:baseline}
+.bar-label span{color:var(--muted);font-size:.75rem}
+.bar-track{height:10px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.bar-fill.red{background:var(--red)}
+.bar-fill.amber{background:var(--amber)}
+.bar-fill.green{background:var(--green)}
+.bar-fill.gray{background:var(--muted)}
+.donut-wrap{display:flex;align-items:center;gap:1.5rem;margin:1.75rem 0;background:var(--bg2);border:1px solid var(--border);padding:1.25rem}
+.donut-svg{flex-shrink:0}
+.donut-legend{flex:1}
+.donut-item{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;font-size:.85rem;line-height:1.4}
+.donut-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.callout{border-left:3px solid var(--red);background:rgba(224,48,48,.06);padding:1.1rem 1.25rem;margin:1.75rem 0;font-size:.95rem;line-height:1.65}
+.callout-amber{border-left-color:var(--amber);background:rgba(224,120,32,.06)}
+.cascade{margin:1.75rem 0}
+.wave{margin-bottom:1px;border:1px solid var(--border);overflow:hidden}
+.wave-header{background:var(--bg2);padding:.9rem 1.1rem;display:flex;align-items:center;gap:.75rem;cursor:pointer;user-select:none}
+.wave-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.6rem;color:var(--red);line-height:1;flex-shrink:0;opacity:.5}
+.wave-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+.wave-sub{font-size:.75rem;color:var(--muted);margin-top:.1rem}
+.wave-chevron{margin-left:auto;color:var(--muted);font-size:.9rem;transition:transform .3s;flex-shrink:0}
+.wave.open .wave-chevron{transform:rotate(180deg)}
+.wave-body{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 1.1rem}
+.wave.open .wave-body{max-height:600px;padding:1rem 1.1rem 1.25rem}
+.wave-effect{margin-bottom:.9rem;padding-bottom:.9rem;border-bottom:1px solid var(--border);font-size:.88rem;line-height:1.65}
+.wave-effect:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.wave-effect strong{display:block;font-weight:500;margin-bottom:.2rem;font-size:.9rem}
+.network{margin:1.75rem 0}
+.net-node{background:var(--bg2);border:1px solid var(--border);padding:1rem 1.1rem;margin-bottom:1px;position:relative}
+.net-node::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.net-node.red::before{background:var(--red)}
+.net-node.amber::before{background:var(--amber)}
+.net-node.gray::before{background:var(--muted)}
+.net-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.04em;margin-bottom:.25rem}
+.net-body{font-size:.84rem;color:var(--muted);line-height:1.55}
+.right-item{display:flex;gap:.9rem;padding:1rem 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.right-item:last-child{border-bottom:none}
+.rbadge{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .45rem;flex-shrink:0;margin-top:2px}
+.rb-no{background:rgba(224,48,48,.15);color:var(--red)}
+.rb-ok{background:rgba(58,170,106,.15);color:var(--green)}
+.rb-atx{background:rgba(224,120,32,.15);color:var(--amber)}
+.right-text{font-size:.9rem;line-height:1.6}
+.right-text strong{display:block;margin-bottom:.15rem;font-weight:500}
+.right-text small{color:var(--muted);font-size:.8rem}
+footer{border-top:1px solid var(--border);padding:2rem 1.25rem;font-size:.72rem;color:var(--muted);line-height:2;font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-eye">
+    <svg class="eye-svg" viewBox="0 0 280 160" fill="none">
+      <ellipse cx="140" cy="80" rx="135" ry="75" stroke="white" stroke-width="4"/>
+      <circle cx="140" cy="80" r="40" stroke="white" stroke-width="4"/>
+      <circle cx="140" cy="80" r="16" fill="white"/>
+    </svg>
+  </div>
+  <div class="rec"><span class="rec-dot"></span> Filmando agora</div>
+  <div class="hero-tag">Programa Vigia Mais MT — Cuiabá e todo o estado</div>
+  <h1>9 em cada 10<br>pessoas presas<br>a partir de câmeras<br>eram <span class="hl">negras.</span></h1>
+  <p class="hero-sub">Essa câmera reconhece seu rosto. Compara com bancos de dados policiais. Pode chamar a polícia — sem que você saiba, sem que tenha feito nada.</p>
+  <div class="scroll-hint">▼ &nbsp; continue lendo</div>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">O que essa câmera faz</div>
+  <h2>Não é só uma câmera.</h2>
+  <p>Parte das câmeras do governo de Mato Grosso tem <strong>reconhecimento facial por inteligência artificial</strong>. Ela vê seu rosto, extrai dados matemáticos e compara com centenas de milhares de fichas policiais — tudo em segundos, enquanto você caminha.</p>
+  <p>Você não autorizou. Você não sabe. Não tem como recusar.</p>
+  <div class="callout"><strong>Se o sistema achar que você parece com um foragido</strong> — mesmo que seja engano — a polícia pode ser acionada ali mesmo. Sem explicação. Sem aviso.</div>
+  <div class="bar-chart">
+    <div class="section-tag" style="margin-bottom:1rem">Como o programa divide as prisões (jan/2025–mar/2026)</div>
+    <div class="bar-item">
+      <div class="bar-label">Leitura de placa de carro <span>59%</span></div>
+      <div class="bar-track"><div class="bar-fill gray" data-width="59"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label">Reconhecimento facial <span>41%</span></div>
+      <div class="bar-track"><div class="bar-fill red" data-width="41"></div></div>
+    </div>
+  </div>
+  <p style="color:var(--muted);font-size:.82rem">Fonte: balanço oficial SESP-MT. Nenhuma auditoria independente confirma esses números.</p>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">O sistema erra — mas não com todos do mesmo jeito</div>
+  <h2>Quem paga o preço dos erros?</h2>
+  <p>Pesquisadores do mundo todo testaram sistemas de reconhecimento facial. O resultado é sempre o mesmo: a tecnologia <strong>erra muito mais com pessoas negras</strong> — especialmente mulheres negras. Isso acontece porque esses sistemas são treinados com mais imagens de pessoas brancas.</p>
+  <div class="big-stat reveal">
+    <div class="big-num">10–100×</div>
+    <div class="big-label">mais erros com rostos negros do que com rostos brancos<br><span style="font-size:.75rem;opacity:.6">Instituto Nacional de Tecnologia dos EUA — NIST, 2019</span></div>
+  </div>
+  <div class="donut-wrap reveal">
+    <svg class="donut-svg" width="90" height="90" viewBox="0 0 90 90">
+      <circle cx="45" cy="45" r="35" fill="none" stroke="#2e2c2a" stroke-width="12"/>
+      <circle cx="45" cy="45" r="35" fill="none" stroke="#e03030" stroke-width="12" stroke-dasharray="198 21" stroke-dashoffset="55" stroke-linecap="round" transform="rotate(-90 45 45)"/>
+      <text x="45" y="49" text-anchor="middle" fill="#e8e3db" font-family="'Barlow Condensed',sans-serif" font-weight="900" font-size="18">90%</text>
+    </svg>
+    <div class="donut-legend">
+      <div class="donut-item"><div class="donut-dot" style="background:var(--red)"></div><span>Pessoas negras presas por câmeras no Brasil</span></div>
+      <div class="donut-item"><div class="donut-dot" style="background:var(--bg3);border:1px solid var(--muted)"></div><span style="color:var(--muted)">Demais</span></div>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:.5rem">Rede de Observatórios da Segurança, 151 prisões monitoradas — 2019</div>
+    </div>
+  </div>
+  <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;margin:1.75rem 0 .75rem;text-transform:uppercase;letter-spacing:.04em">Casos reais de prisão injusta no Brasil</h3>
+  <div class="bar-chart">
+    <div class="bar-item">
+      <div class="bar-label">Rio — confundida com foragida que estava presa há 4 anos <span>2019</span></div>
+      <div class="bar-track"><div class="bar-fill red" data-width="100"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label">São Paulo — aposentado de 80 anos detido em unidade de saúde <span>2025</span></div>
+      <div class="bar-track"><div class="bar-fill red" data-width="100"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label">Sergipe — mulher abordada 2 vezes na mesma festa por erros diferentes <span>2024</span></div>
+      <div class="bar-track"><div class="bar-fill red" data-width="100"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label">Rio — servidora confundida durante evento sobre igualdade racial <span>2025</span></div>
+      <div class="bar-track"><div class="bar-fill red" data-width="100"></div></div>
+    </div>
+  </div>
+  <div class="callout">O Superior Tribunal de Justiça <strong>cassou 78 decisões judiciais baseadas em reconhecimento facial</strong> em apenas um ano. 83% das vítimas identificadas pela Defensoria do Rio eram negras.</div>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">O que vem depois do primeiro erro</div>
+  <h2>O efeito não para no erro.</h2>
+  <p>Quando um sistema de vigilância funciona mal para pessoas negras e pobres, o dano não fica no momento da abordagem. Ele se expande — como ondas numa poça.</p>
+  <div class="cascade">
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">01</div>
+        <div><div class="wave-title">O erro acontece</div><div class="wave-sub">Direto e imediato</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>Abordagem violenta baseada em código</strong>Você é parado porque o algoritmo disse que seu rosto parece com o de um procurado. A polícia não questiona a máquina. Você precisa provar quem é — ali, na calçada, na frente de todo mundo.</div>
+        <div class="wave-effect"><strong>Seus dados biométricos ficam — mesmo depois do erro</strong>Seu rosto foi capturado, convertido em dados matemáticos e armazenado em servidores dos Estados Unidos. Sem consentimento. Sem prazo claro de apagamento.</div>
+      </div>
+    </div>
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">02</div>
+        <div><div class="wave-title">A cidade muda</div><div class="wave-sub">Dias e semanas depois</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>Você começa a mudar de rota</strong>Notícias de prisões indevidas se espalham. Pessoas evitam certas praças, terminais, áreas monitoradas. O resultado: você deixa de usar partes da sua própria cidade.</div>
+        <div class="wave-effect"><strong>O racismo ganha uma armadura tecnológica</strong>Quando uma abordagem truculenta acontece, o policial diz: "o sistema apitou". A máquina virou escudo. O racismo institucional fica mais difícil de provar e combater — porque se esconde dentro de uma caixa preta.</div>
+        <div class="wave-effect"><strong>Quem pode pagar advogado resolve em horas. Você, não.</strong>Um falso positivo pode significar dias no sistema prisional para quem depende da Defensoria Pública. Nesse tempo: risco de violência, perda do emprego, separação da família. O erro da máquina tem um preço que só a base da pirâmide paga.</div>
+      </div>
+    </div>
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">03</div>
+        <div><div class="wave-title">A cidade se parte</div><div class="wave-sub">O dano de longo prazo</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>Bairros ricos, bairros pobres — duas cidades dentro de uma</strong>Câmeras se concentram onde vivem pessoas negras e pobres. Mais câmeras geram mais alertas (pelo viés do algoritmo), que geram mais policiamento, que geram mais prisões, que "justificam" mais câmeras. O ciclo se repete. Periferias viraram postos de controle invisíveis.</div>
+        <div class="wave-effect"><strong>Uma empresa privada decide quem é suspeito</strong>O poder de prender alguém foi entregue a um algoritmo de empresa privada cujo código é segredo industrial. Você é julgado por linhas de código que ninguém auditou.</div>
+        <div class="wave-effect"><strong>O teatro de segurança se instala</strong>Evidências de São Paulo e Bahia mostram que esses sistemas não reduzem o crime. Mas custam dezenas de milhões. Quem paga sem ver o benefício? A população pobre. Quem embolsa o contrato? Empresas de R$5.000 de capital controladas por holdings milionárias.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="callout callout-amber">A analogia histórica mais honesta não é o "Grande Irmão" de ficção científica — que vigiava a todos igualmente. É mais parecida com as antigas Leis de Vadiagem, feitas sob retórica de ordem pública, aplicadas cirurgicamente sobre corpos negros e pobres. A diferença é que agora o instrumento é um algoritmo.</div>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">O contrato por trás das câmeras</div>
+  <h2>Quem ganhou o contrato?</h2>
+  <p>O governo pagou <strong>R$1.525.000</strong> por reconhecimento facial. A empresa contratada: FacePass Soluções de Acesso Ltda. O que encontramos nos documentos públicos:</p>
+  <div class="network reveal">
+    <div class="net-node red"><div class="net-title">Capital social da empresa: R$5.000</div><div class="net-body">Uma empresa com cinco mil reais de capital recebeu 1,5 milhão de reais do governo para tratar a biometria de toda a população de Mato Grosso.</div></div>
+    <div class="net-node red"><div class="net-title">Reestruturada 24 horas antes do contrato</div><div class="net-body">Em 08/04/2025 — exatamente um dia antes da assinatura — a empresa ganhou um novo sócio e uma nova holding. No dia seguinte, o contrato foi assinado. Isso está no Diário Oficial.</div></div>
+    <div class="net-node amber"><div class="net-title">O negócio principal dela é controlar acesso em shows</div><div class="net-body">A empresa declarou ao regulador federal que usa reconhecimento facial com consentimento dos usuários — em eventos e condomínios. No contrato com o governo, usa sem o consentimento de ninguém.</div></div>
+    <div class="net-node amber"><div class="net-title">Câmeras fabricadas na China, dados armazenados nos EUA</div><div class="net-body">O hardware é da Hikvision, empresa chinesa listada pelo governo americano por fornecer vigilância usada contra minorias étnicas na China. Os dados são processados pela Amazon (AWS), nos Estados Unidos.</div></div>
+    <div class="net-node gray"><div class="net-title">O programa custa muito e não comprova que funciona</div><div class="net-body">Em São Paulo, estudo independente mostrou que programa similar não reduziu o crime. Na Bahia, a própria Secretaria de Segurança admitiu que o sistema "não tem efeito direto nos índices de violência". Em Mato Grosso, nunca houve avaliação independente.</div></div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">Se você for abordado</div>
+  <h2>O que você pode e não pode ser forçado a fazer</h2>
+  <div class="right-item"><span class="rbadge rb-no">Não</span><div class="right-text"><strong>Você não é obrigado a desbloquear o celular</strong><small>O Superior Tribunal de Justiça consolidou: a polícia precisa de ordem judicial para acessar o conteúdo do seu celular. Recusar não é crime.</small></div></div>
+  <div class="right-item"><span class="rbadge rb-atx">Atenção</span><div class="right-text"><strong>A revista do corpo precisa de suspeita concreta</strong><small>Pergunte: "Qual é a suspeita concreta?" Um alerta de câmera sem confirmação humana pode não ser suficiente. Se não houver resposta, a abordagem pode ser ilegal.</small></div></div>
+  <div class="right-item"><span class="rbadge rb-ok">Pode</span><div class="right-text"><strong>Você pode filmar a abordagem</strong><small>Desde que não interfira. Anote: hora, local, nome e matrícula do policial, placa da viatura.</small></div></div>
+  <div class="right-item"><span class="rbadge rb-ok">Pode</span><div class="right-text"><strong>Você pode exigir saber o motivo</strong><small>Nome e matrícula visíveis na farda são obrigatórios. Você tem o direito de saber por que está sendo abordado.</small></div></div>
+  <div class="right-item"><span class="rbadge rb-atx">Atenção</span><div class="right-text"><strong>Não resista fisicamente, mesmo que a abordagem seja ilegal</strong><small>Ceda na hora. Documente tudo. Depois busque a Ouvidoria da PM-MT ou o Ministério Público.</small></div></div>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">O que precisa mudar</div>
+  <h2>Três pedidos simples.</h2>
+  <div class="big-stat reveal"><div class="big-num" style="font-size:clamp(1.4rem,5vw,2rem);color:var(--text)">Para o governo de MT</div><div class="big-label" style="margin-top:.5rem">Publique o relatório de impacto sobre os dados biométricos coletados. Divulgue quantas abordagens resultaram de erros. Faça uma auditoria independente antes de expandir.</div></div>
+  <div class="big-stat reveal" style="border-left-color:var(--amber)"><div class="big-num" style="font-size:clamp(1.4rem,5vw,2rem);color:var(--text)">Para a ANPD — reguladora federal</div><div class="big-label" style="margin-top:.5rem">Investigue a contradição: a empresa declara que usa reconhecimento facial com consentimento, mas no contrato com o governo usa sem o consentimento de ninguém.</div></div>
+  <div class="big-stat reveal" style="border-left-color:var(--green)"><div class="big-num" style="font-size:clamp(1.4rem,5vw,2rem);color:var(--text)">Para o Tribunal de Contas de MT</div><div class="big-label" style="margin-top:.5rem">Audite como uma empresa de R$5.000 de capital ganhou um contrato de R$1,5 milhão e foi reestruturada 24 horas antes de assinar.</div></div>
+</section>
+
+<footer>
+  Baseado exclusivamente em documentos públicos verificáveis<br>
+  Diário Oficial MT · CNPJ público · SESP-MT · ANPD · NIST · CESeC · Rede de Observatórios da Segurança<br>
+  Sem afiliação política · Domínio público · Distribua livremente · Cuiabá, 2026
+</footer>
+
+<script>
+function toggleWave(h){h.parentElement.classList.toggle('open')}
+const bars=document.querySelectorAll('.bar-fill');
+const bo=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.width+'%';bo.unobserve(e.target)}})},{threshold:.2});
+bars.forEach(b=>bo.observe(b));
+const reveals=document.querySelectorAll('.reveal');
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:.08});
+reveals.forEach(r=>ro.observe(r));
+</script>
+</body>
+</html>

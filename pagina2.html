@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="A Lei 11.766/2022 criou o Vigia Mais MT. A palavra biométrico não aparece nenhuma vez. A Assembleia Legislativa nunca votou reconhecimento facial.">
+<title>A lei que permitiu isso — Vigia Mais MT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111110;--bg2:#1a1918;--bg3:#222120;--text:#e8e3db;--muted:#888480;--red:#e03030;--amber:#e07820;--green:#3aaa6a;--border:#2e2c2a}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-weight:300;line-height:1.7;font-size:16px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.012) 2px,rgba(255,255,255,.012) 3px);pointer-events:none;z-index:0}
+section{position:relative;z-index:1}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(17,17,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.65rem 1.25rem;font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase}
+.nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+.nav a:hover{color:var(--text)}
+.nav-pages{display:flex;gap:1rem;align-items:center}
+.nav-cur{color:var(--red)!important}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 1.25rem 3rem;padding-top:3rem;position:relative;overflow:hidden}
+.hero-glyph{position:absolute;top:0;left:0;right:0;height:55%;display:flex;align-items:center;justify-content:center}
+.glyph-svg{width:min(240px,75vw);opacity:.05}
+.rec{position:absolute;top:4rem;right:1.25rem;display:flex;align-items:center;gap:.4rem;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+.rec-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:1rem}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,10vw,4.5rem);font-weight:900;line-height:.95;letter-spacing:-.01em;margin-bottom:1.5rem}
+.hero h1 .hl{color:var(--red)}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:36ch;margin-bottom:2rem;line-height:1.65}
+.scroll-hint{display:flex;align-items:center;gap:.5rem;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+.section{padding:3.5rem 1.25rem;border-top:1px solid var(--border)}
+.section-tag{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:.75rem}
+.section h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.9rem,7vw,3rem);line-height:1;margin-bottom:1.25rem}
+p{margin-bottom:1rem;max-width:64ch}
+p:last-child{margin-bottom:0}
+strong{font-weight:500}
+
+.big-stat{background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--red);padding:1.5rem 1.25rem;margin:1.75rem 0}
+.big-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(3.5rem,14vw,6rem);line-height:1;color:var(--red)}
+.big-label{font-size:.85rem;color:var(--muted);margin-top:.3rem;line-height:1.45}
+
+.law-quote{background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--muted);padding:1.25rem;margin:1.75rem 0;font-size:.88rem;line-height:1.7}
+.law-quote .ref{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.law-quote .texto{color:var(--text);font-style:italic}
+.law-quote .glosa{color:var(--muted);margin-top:.75rem;font-style:normal;font-size:.83rem}
+
+.callout{border-left:3px solid var(--red);background:rgba(224,48,48,.06);padding:1.1rem 1.25rem;margin:1.75rem 0;font-size:.95rem;line-height:1.65}
+.callout-amber{border-left-color:var(--amber);background:rgba(224,120,32,.06)}
+
+.bar-chart{margin:1.75rem 0}
+.bar-item{margin-bottom:1.1rem}
+.bar-label{font-size:.82rem;margin-bottom:.35rem;display:flex;justify-content:space-between;align-items:baseline}
+.bar-label span{color:var(--muted);font-size:.75rem}
+.bar-track{height:10px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.bar-fill.red{background:var(--red)}
+.bar-fill.amber{background:var(--amber)}
+
+.cascade{margin:1.75rem 0}
+.wave{margin-bottom:1px;border:1px solid var(--border);overflow:hidden}
+.wave-header{background:var(--bg2);padding:.9rem 1.1rem;display:flex;align-items:center;gap:.75rem;cursor:pointer;user-select:none}
+.wave-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.6rem;color:var(--red);line-height:1;flex-shrink:0;opacity:.5}
+.wave-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+.wave-sub{font-size:.75rem;color:var(--muted);margin-top:.1rem}
+.wave-chevron{margin-left:auto;color:var(--muted);font-size:.9rem;transition:transform .3s;flex-shrink:0}
+.wave.open .wave-chevron{transform:rotate(180deg)}
+.wave-body{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 1.1rem}
+.wave.open .wave-body{max-height:900px;padding:1rem 1.1rem 1.25rem}
+.wave-effect{margin-bottom:.9rem;padding-bottom:.9rem;border-bottom:1px solid var(--border);font-size:.88rem;line-height:1.65}
+.wave-effect:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.wave-effect strong{display:block;font-weight:500;margin-bottom:.2rem;font-size:.9rem}
+
+.network{margin:1.75rem 0}
+.net-node{background:var(--bg2);border:1px solid var(--border);padding:1rem 1.1rem;margin-bottom:1px;position:relative}
+.net-node::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.net-node.red::before{background:var(--red)}
+.net-node.amber::before{background:var(--amber)}
+.net-node.gray::before{background:var(--muted)}
+.net-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.04em;margin-bottom:.25rem}
+.net-body{font-size:.84rem;color:var(--muted);line-height:1.55}
+
+.tensao-label{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.4rem}
+.tensao-label.t-reform{color:var(--amber)}
+.tensao-label.t-struct{color:var(--red)}
+
+.right-item{display:flex;gap:.9rem;padding:1rem 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.right-item:last-child{border-bottom:none}
+.rbadge{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .45rem;flex-shrink:0;margin-top:2px}
+.rb-lai{background:rgba(58,170,106,.15);color:var(--green)}
+.rb-lim{background:rgba(224,120,32,.15);color:var(--amber)}
+.rb-doc{background:rgba(224,48,48,.15);color:var(--red)}
+.right-text{font-size:.9rem;line-height:1.6}
+.right-text strong{display:block;margin-bottom:.15rem;font-weight:500}
+.right-text small{color:var(--muted);font-size:.8rem}
+
+footer{border-top:1px solid var(--border);padding:2rem 1.25rem;font-size:.72rem;color:var(--muted);line-height:2;font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+footer a{color:var(--muted);text-decoration:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html">← Página 1: O sistema</a>
+  <div class="nav-pages">
+    <a href="index.html">1</a>
+    <a href="#" class="nav-cur">2</a>
+    <a href="pagina3.html">3 →</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-glyph">
+    <svg class="glyph-svg" viewBox="0 0 240 200" fill="none">
+      <rect x="30" y="10" width="150" height="185" rx="3" stroke="white" stroke-width="4"/>
+      <line x1="52" y1="55" x2="158" y2="55" stroke="white" stroke-width="3"/>
+      <line x1="52" y1="82" x2="158" y2="82" stroke="white" stroke-width="3"/>
+      <line x1="52" y1="109" x2="158" y2="109" stroke="white" stroke-width="3"/>
+      <line x1="52" y1="136" x2="120" y2="136" stroke="white" stroke-width="3"/>
+      <circle cx="195" cy="155" r="38" stroke="white" stroke-width="4"/>
+      <line x1="172" y1="155" x2="218" y2="155" stroke="white" stroke-width="4"/>
+    </svg>
+  </div>
+  <div class="rec"><span class="rec-dot"></span> Lei 11.766/2022</div>
+  <div class="hero-tag">Vigia Mais MT — A lei por trás das câmeras</div>
+  <h1>A câmera faz<br>algo que a lei<br>que a criou<br><span class="hl">nunca autorizou.</span></h1>
+  <p class="hero-sub">A Assembleia Legislativa de Mato Grosso votou câmeras. Nunca votou reconhecimento facial. A diferença entre essas duas coisas é onde você entra.</p>
+  <div class="scroll-hint">▼ &nbsp; continue lendo</div>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">O que a lei diz — e o que ela não diz</div>
+  <h2>Uma palavra que não existe.</h2>
+  <p>A Lei Estadual 11.766/2022 criou o programa Vigia Mais MT. Esse é o documento fundador de todo o sistema — câmeras, reconhecimento facial, banco de dados biométrico da população. É a lei que a Assembleia Legislativa aprovou.</p>
+  <p>Procure a palavra "biométrico" nessa lei. Você não vai encontrar.</p>
+
+  <div class="big-stat reveal">
+    <div class="big-num">0</div>
+    <div class="big-label">vezes que a palavra "biométrico" aparece na Lei 11.766/2022<br><span style="font-size:.75rem;opacity:.6">"Reconhecimento facial" também não aparece. Nenhuma vez.</span></div>
+  </div>
+
+  <p>A lei fala em "imagens". No direito brasileiro, imagem e dado biométrico são coisas radicalmente diferentes. Imagem é protegida como direito de personalidade. Dado biométrico — como o mapeamento matemático do seu rosto — é dado sensível, com proteção muito mais rigorosa pela lei federal de proteção de dados pessoais.</p>
+
+  <div class="law-quote reveal">
+    <div class="ref">Art. 9º, §3º — Lei 11.766/2022 — o único trecho que menciona inteligência artificial</div>
+    <div class="texto">"As imagens poderão ser utilizadas em funções analíticas de inteligência artificial."</div>
+    <div class="glosa">O reconhecimento facial não está autorizado na lei. Está num vácuo que a lei deixou aberto com uma vírgula. "Poderão" — condicional, não obrigatório. Sem especificação de salvaguarda. Sem limite de uso. Sem menção a biometria. O programa opera identificação biométrica de toda a população que passa pelas câmeras. A lei que o autoriza nunca previu, nunca debateu e nunca votou isso.</div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">Os cinco pontos cegos da lei</div>
+  <h2>A lei não foi descuidada.<br>Foi assim por design.</h2>
+  <p>Quando você lê a Lei 11.766/2022 inteira, cinco ausências se destacam. Cada uma, sozinha, poderia ser descuido. Juntas, formam um padrão: uma arquitetura legal construída para expandir o sistema ao máximo e responsabilizar o Estado ao mínimo.</p>
+
+  <div class="cascade">
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">01</div>
+        <div><div class="wave-title">Biometria não existe na lei</div><div class="wave-sub">O mais grave — e o mais invisível</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>O programa faz o que a lei não previu</strong>Reconhecimento facial transforma a imagem do seu rosto em dados matemáticos permanentes — uma "assinatura biométrica". Isso é qualitativamente diferente de uma câmera de segurança comum. A lei que criou o programa nunca fez essa distinção, nunca a debateu publicamente e nunca criou salvaguardas específicas para ela.</div>
+        <div class="wave-effect"><strong>O argumento jurídico direto</strong>O uso de reconhecimento facial pelo Vigia Mais MT excede o objeto da lei que o instituiu. Ele opera em zona de ausência de autorização legal específica — o que, no direito brasileiro, viola o princípio de que só se pode restringir direitos fundamentais com lei clara que o autorize. Esse é o argumento disponível para a Ordem dos Advogados ou para a Defensoria Pública, sem necessidade de processo judicial imediato.</div>
+      </div>
+    </div>
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">02</div>
+        <div><div class="wave-title">A imunidade que protege o Estado, não você</div><div class="wave-sub">Art. 2º, §3º — a cláusula mais perigosa</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>O que a lei diz</strong>"A cooperação não enseja a responsabilidade das partes por falhas técnicas ou operacionais por ocorrências de crimes." Essa frase foi escrita para proteger o Estado se o sistema falhar em prevenir um crime.</div>
+        <div class="wave-effect"><strong>O que essa frase pode fazer a você</strong>A mesma cláusula pode ser usada para argumentar que o Estado não responde por falsos positivos — afinal, também são "falhas técnicas ou operacionais". Se você for preso por engano por causa de um erro do algoritmo, a lei já foi escrita para que ninguém responda formalmente por isso. Você precisa construir seu argumento de responsabilidade civil do zero, contra uma arquitetura jurídica que o legislador já estruturou para proteger o Estado.</div>
+      </div>
+    </div>
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">03</div>
+        <div><div class="wave-title">O custo que não aparece em nenhuma conta pública</div><div class="wave-sub">Art. 2º, §1º — o modelo de financiamento oculto</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>A lei proíbe repasse de recursos — e isso não é proteção ao cidadão</strong>"Caráter permanente de não onerosidade à fazenda pública estadual." O Estado não gasta. Municípios, empresas e entidades parceiras arcam com instalação e manutenção. O Estado expande sua capacidade de vigilância sem que isso apareça no orçamento estadual como linha de despesa.</div>
+        <div class="wave-effect"><strong>Por que isso importa</strong>O Tribunal de Contas do Estado audita despesas estaduais. Se o Estado não gasta, o Tribunal não tem entrada natural para fiscalizar. Em Várzea Grande, a Câmara de Dirigentes Lojistas instalou cerca de 340 câmeras integradas ao sistema estadual. Esse custo nunca apareceu no debate público sobre quanto o programa realmente custa — e quem realmente paga.</div>
+      </div>
+    </div>
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">04</div>
+        <div><div class="wave-title">Iguais na lei, diferentes na cidade</div><div class="wave-sub">Art. 3º — a simetria fictícia</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>A lei trata todos como iguais</strong>Prefeituras, shoppings, associações comunitárias, universidades, pessoas físicas — todos são "entes proponentes" que aderem ao programa com o mesmo instrumento jurídico: o termo de cooperação.</div>
+        <div class="wave-effect"><strong>Mas não são iguais</strong>Uma grande empresa com departamento jurídico próprio e capacidade de negociar os termos da cooperação não é igual a um conselho de moradores de bairro periférico. A câmera de um shopping integrada ao sistema estadual e a câmera de uma associação comunitária têm o mesmo valor operacional para o Estado — mas os riscos recaem de formas completamente diferentes sobre cada população monitorada. Quem pode pagar advogado resolve um erro em horas. Quem depende da Defensoria Pública pode perder dias no sistema prisional.</div>
+      </div>
+    </div>
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">05</div>
+        <div><div class="wave-title">Quem não tem como sair da câmera</div><div class="wave-sub">A ausência mais cruel da lei</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>A lei não previu populações em situação de rua</strong>Para quem tem casa, vigilância em espaço público significa, no limite, evitar certas praças e rotas. Para quem vive na rua, o espaço público é o único espaço que existe. Não há "sair da área monitorada". A lei não criou nenhuma salvaguarda para populações que habitam permanentemente o espaço vigiado — e que são também as mais vulneráveis a violência policial.</div>
+        <div class="wave-effect"><strong>Migrantes com documentação em processo</strong>Em Cuiabá e Várzea Grande há migrantes bolivianos e paraguaios com documentação em regularização. Para eles, ser confundido com alguém num banco de dados policial pode ter consequências muito além de horas numa delegacia. A lei não mencionou isso nenhuma vez.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout">Os cinco pontos formam um padrão: a lei foi redigida para <strong>maximizar a capacidade de expansão do sistema</strong> e <strong>minimizar os pontos de responsabilização</strong>. Isso não é hipótese — é o que o texto da lei produz quando lido integralmente.</div>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">A simetria fictícia com endereço</div>
+  <h2>A universidade e o shopping no mesmo parágrafo.</h2>
+  <p>A Universidade Federal de Mato Grosso, em Várzea Grande, tem câmeras do programa Vigia Mais MT em funcionamento. É também um dos locais com maior concentração de abordagens policiais ativadas pelo sistema.</p>
+  <p>No mesmo instrumento jurídico que autorizou essa instalação está a Câmara de Dirigentes Lojistas de Várzea Grande, que instalou cerca de 340 câmeras integradas ao sistema estadual. O Art. 3º da lei os chama, a ambos, de "entes proponentes".</p>
+
+  <div class="network reveal">
+    <div class="net-node red"><div class="net-title">Uma universidade pública federal</div><div class="net-body">Espaço de formação intelectual e circulação de jovens. Câmeras do Vigia Mais em funcionamento. Alta concentração de abordagens documentadas. Nenhuma consulta pública à comunidade acadêmica sobre a adesão ao programa.</div></div>
+    <div class="net-node amber"><div class="net-title">Uma câmara de dirigentes lojistas</div><div class="net-body">Cerca de 340 câmeras instaladas e integradas ao sistema estadual. Representa interesses do comércio organizado. Capacidade técnica e jurídica de negociar os termos da cooperação. Custo pago pelos associados — não pelos moradores das periferias monitoradas.</div></div>
+    <div class="net-node gray"><div class="net-title">O que a Lei 11.766/2022 enxerga</div><div class="net-body">Dois "entes proponentes" iguais perante o Art. 3º. Mesmo instrumento jurídico. Mesmos direitos e obrigações formais. A lei não vê a diferença entre eles — e é exatamente isso que a torna estruturalmente problemática.</div></div>
+  </div>
+
+  <p style="color:var(--muted);font-size:.84rem;margin-top:1.25rem">Não há mapa público de pontos de instalação das câmeras em Cuiabá ou Várzea Grande. Essa ausência não é acidente técnico — é padrão nacional documentado por pesquisadores independentes em programas similares.</p>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">O que a Assembleia Legislativa votou — e o que não votou</div>
+  <h2>A Assembleia nunca votou isso.</h2>
+  <p>Em 2022, os deputados estaduais de Mato Grosso votaram a Lei 11.766. O que estava em pauta: câmeras para monitoramento de vias e espaços públicos. O que não estava em pauta — porque o texto da lei nunca previu, porque o debate nunca aconteceu:</p>
+
+  <div class="bar-chart">
+    <div class="bar-item">
+      <div class="bar-label">Coleta de dados biométricos faciais de toda a população <span>não votado</span></div>
+      <div class="bar-track"><div class="bar-fill red" data-width="100"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label">Armazenamento em nuvem americana (Amazon Web Services) <span>não votado</span></div>
+      <div class="bar-track"><div class="bar-fill red" data-width="100"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label">Hardware de empresa chinesa com restrições geopolíticas internacionais <span>não votado</span></div>
+      <div class="bar-track"><div class="bar-fill red" data-width="100"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label">Contrato com empresa de R$5.000 de capital para tratar biometria da população <span>não votado</span></div>
+      <div class="bar-track"><div class="bar-fill red" data-width="100"></div></div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label">Ausência total de auditoria de viés racial do algoritmo <span>não votado</span></div>
+      <div class="bar-track"><div class="bar-fill red" data-width="100"></div></div>
+    </div>
+  </div>
+
+  <div class="callout callout-amber">Tudo isso foi instalado por decreto executivo, por termos de cooperação e por atas de registro de preços — sem nenhum retorno ao Legislativo. A democracia representativa funciona quando os representantes sabem o que estão votando. Em 2022, ou não sabiam — ou não quiseram saber. O resultado é o mesmo para você.</div>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">O que uma lei mal desenhada produz — além do que parece</div>
+  <h2>A lei como catalisador.<br>Não como causa.</h2>
+  <p>A Lei 11.766/2022 não criou o racismo, a desigualdade ou a violência policial. Ela os <strong>acelerou, automatizou e imunizou</strong>. O que vem a seguir não é o que o legislador intencionou. É o que estruturas mal desenhadas produzem quando encontram realidades que nunca foram ao seu encontro.</p>
+
+  <div class="cascade">
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">01</div>
+        <div><div class="wave-title">O que a lei produz diretamente</div><div class="wave-sub">Consequências da arquitetura legal — não do programa</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>A cláusula de imunidade protege erros futuros, não só passados</strong>O Art. 2º, §3º foi escrito no presente para exonerar o Estado de responsabilidade por falhas. Mas no momento em que uma pessoa é presa injustamente por um falso positivo — esse momento ainda não tinha acontecido quando a lei foi votada — a cláusula já estava lá, esperando. Não como descuido. Como blindagem preventiva. O Estado se protegeu antes que houvesse o que proteger.</div>
+        <div class="wave-effect"><strong>O custo externalizado cria expansão sem freio político</strong>Como o programa não aparece no orçamento estadual, não existe linha no Legislativo para cortar. Não existe votação sobre ampliar ou reduzir. Cada câmera adicionada por um município ou empresa parceira expande a vigilância do Estado sem qualquer debate democrático. A lei criou um mecanismo de crescimento que não passa por aprovação — só por adesão.</div>
+        <div class="wave-effect"><strong>A lacuna biométrica cria zona de impunidade regulatória</strong>Como a lei não menciona dados biométricos, nenhum órgão fiscalizador tem entrada jurídica clara para intervir. A autoridade federal reguladora de dados pessoais pode emitir notas técnicas. O Tribunal de Contas pode questionar contratações. Mas nenhum deles tem um artigo específico de uma lei estadual como base de atuação. O silêncio legislativo foi, na prática, uma licença.</div>
+      </div>
+    </div>
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">02</div>
+        <div><div class="wave-title">Como a sociedade se adapta à lei</div><div class="wave-sub">Reações que o legislador não previu</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>A adesão "voluntária" cria obrigação de fato</strong>O Art. 6º diz que a habilitação é voluntária. Mas quando o Ministério Público de Mato Grosso emitiu notificação recomendatória forçando um município a instalar câmeras já entregues, a voluntariedade acabou. O que a lei chama de cooperação opcional está se tornando obrigação por pressão institucional. A palavra "voluntária" no texto da lei não corresponde mais à realidade da operação.</div>
+        <div class="wave-effect"><strong>O silêncio sobre biometria é reproduzido pelos parceiros</strong>Como a lei não menciona dados biométricos, os termos de cooperação assinados por prefeituras e entidades também não mencionam. Uma associação comunitária que aderiu ao programa nunca votou, nunca debateu e nunca comunicou a seus membros que estaria coletando e transmitindo dados biométricos de quem passa na rua. O silêncio se propaga para baixo na cadeia de adesões.</div>
+        <div class="wave-effect"><strong>A simetria jurídica fictícia é explorada pelos mais fortes</strong>A Câmara de Dirigentes Lojistas de Várzea Grande instalou 340 câmeras com capacidade de negociar os termos. Uma associação de moradores do CPA aderiu sem essa capacidade. Mas nos registros do CIOSP, ambas são "entes proponentes". A lei tratou desiguais como iguais — e quem soube usar isso foi quem já tinha poder para negociar.</div>
+      </div>
+    </div>
+
+    <div class="wave">
+      <div class="wave-header" onclick="toggleWave(this)">
+        <div class="wave-num">03</div>
+        <div><div class="wave-title">O que isso produz em 5, 10 anos</div><div class="wave-sub">Transformações que a lei tornou possíveis — e irreversíveis</div></div>
+        <div class="wave-chevron">▼</div>
+      </div>
+      <div class="wave-body">
+        <div class="wave-effect"><strong>A infraestrutura se torna impossível de desmontar</strong>Câmeras instaladas, contratos de manutenção assinados, hardware amortizado, sistemas integrados ao CIOSP. Cada ano de operação cria dependência técnica, burocrática e financeira que torna o programa mais caro para encerrar do que para continuar. A lei criou um mecanismo de adesão — mas não criou nenhum mecanismo de saída. Uma vez dentro, municípios e entidades ficam.</div>
+        <div class="wave-effect"><strong>A ausência de responsabilidade cria impunidade algorítmica permanente</strong>Se nenhum caso de falso positivo gerar responsabilização — porque a cláusula do Art. 2º, §3º e a opacidade do sistema dificultam o processo —, o programa aprende que pode errar sem consequências. Esse aprendizado institucional é o mais perigoso: sistemas que erram sem pagar o custo do erro não têm incentivo para parar de errar.</div>
+        <div class="wave-effect"><strong>O modelo se torna template para outros estados</strong>O Vigia Mais MT já foi apresentado como referência para estados da Amazônia Legal. A lei estadual que ele usa é um modelo replicável — incluindo todas as suas lacunas, imunidades e ausências. Cada estado que replica o modelo sem corrigir as brechas jurídicas multiplica a zona de impunidade regulatória. O problema não fica em Mato Grosso.</div>
+        <div class="wave-effect"><strong>A analogia histórica que não deveria ser necessária</strong>Nos anos seguintes à abolição, legislaturas brasileiras aprovaram Leis de Vadiagem com linguagem neutra de "ordem pública". Aplicadas cirurgicamente sobre corpos negros e pobres, produziram exatamente os resultados que a linguagem neutra permitia negar. A Lei 11.766/2022 não menciona raça. Não menciona classe. Usa linguagem técnica de "entes proponentes" e "funções analíticas de inteligência artificial". O resultado — documentado em 90,5% de pessoas negras presas por esses sistemas no Brasil — não precisa que a lei mencione raça para produzi-lo.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout">Uma lei que não menciona biometria mas autoriza reconhecimento facial. Uma cláusula de imunidade escrita antes dos danos acontecerem. Um modelo de financiamento que torna o crescimento invisível. Um mecanismo de adesão sem mecanismo de saída. Esses não são bugs da Lei 11.766/2022. São features — e elas funcionam exatamente como foram desenhadas.</div>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">Uma tensão que não vamos resolver por você</div>
+  <h2>Duas leituras honestas.</h2>
+  <p>Pesquisadores, advogados e ativistas que trabalham com esse tema não concordam sobre o que fazer com o que você leu até aqui. Apresentamos as duas posições sem hierarquizar — porque a divergência é real e você merece avaliá-la.</p>
+
+  <div class="tensao-label t-reform" style="margin-top:1.75rem">Leitura 1 — Os instrumentos existem e devem ser usados</div>
+  <div class="callout callout-amber">A lei federal de proteção de dados pessoais, a autoridade federal reguladora, o Tribunal de Contas, a Lei de Acesso à Informação — esses instrumentos existem com precedentes reais de resultado. A ausência de relatório de impacto publicado, a contradição entre o que a empresa declarou ao regulador e o que faz na prática, a reestruturação societária às vésperas do contrato — são irregularidades documentadas em fontes primárias. Usar essas ferramentas pode forçar publicidade, suspender contratos e criar precedentes. Mudanças concretas são possíveis dentro do sistema.</div>
+
+  <div class="tensao-label t-struct">Leitura 2 — A lei foi desenhada para não ser responsabilizada</div>
+  <div class="callout">A imunidade por falhas técnicas, o custo externalizado aos municípios, a ausência de menção a biometria, a simetria fictícia entre entes — não são descuidos. São design. Usar as ferramentas de responsabilização dentro de um sistema construído para resistir a elas pode produzir resultados pontuais sem alterar a lógica. O problema não é uma empresa de R$5.000 de capital ou um contrato mal redigido. É um modelo que entrega a vigilância de populações a interesses privados e externaliza os custos e os riscos para quem tem menos poder de resistir. Reformar por dentro pode ser necessário e insuficiente ao mesmo tempo.</div>
+
+  <p>As duas leituras podem ser verdadeiras ao mesmo tempo. Não vamos resolver essa tensão aqui. Ela é real. Você decide o que fazer com ela.</p>
+</section>
+
+<section class="section reveal">
+  <div class="section-tag">Caminhos concretos — com seus limites reais</div>
+  <h2>O que é possível fazer agora.</h2>
+
+  <div class="right-item">
+    <span class="rbadge rb-lai">LAI</span>
+    <div class="right-text">
+      <strong>Peça o mapa de instalação das câmeras</strong>
+      <small>Via Lei de Acesso à Informação, solicite à Secretaria de Segurança Pública de MT a lista de pontos de instalação em Cuiabá e Várzea Grande. A posição de uma câmera pública e ostensiva não é segredo de inteligência. <strong style="color:var(--amber)">Limite honesto:</strong> O órgão pode negar alegando segurança pública. Essa negativa, por si, já é dado público relevante que pode ser contestado.</small>
+    </div>
+  </div>
+
+  <div class="right-item">
+    <span class="rbadge rb-lai">LAI</span>
+    <div class="right-text">
+      <strong>Exija o Relatório de Impacto à Proteção de Dados</strong>
+      <small>A lei federal de proteção de dados pessoais exige que tratamentos de alto risco — como reconhecimento facial em massa — sejam precedidos de relatório de impacto publicado. O Vigia Mais MT não publicou nenhum. Você pode pedir formalmente à SESP-MT e à autoridade federal reguladora de dados pessoais. <strong style="color:var(--amber)">Limite honesto:</strong> Processos regulatórios são lentos. O programa continuará operando durante toda a apreciação.</small>
+    </div>
+  </div>
+
+  <div class="right-item">
+    <span class="rbadge rb-lai">TCE</span>
+    <div class="right-text">
+      <strong>Representação ao Tribunal de Contas do Estado</strong>
+      <small>Questione como uma empresa de R$5.000 de capital ganhou um contrato de R$1,5 milhão e foi reestruturada societariamente 24 horas antes de assinar. Esses fatos estão no Diário Oficial — são documentos primários públicos e verificáveis por qualquer pessoa. <strong style="color:var(--amber)">Limite honesto:</strong> O Tribunal de Contas já emitiu nota elogiosa ao programa. A postura institucional atual é favorável ao sistema, não fiscalizatória.</small>
+    </div>
+  </div>
+
+  <div class="right-item">
+    <span class="rbadge rb-lim">OAB / DP</span>
+    <div class="right-text">
+      <strong>Leve o argumento jurídico à Ordem dos Advogados ou à Defensoria Pública</strong>
+      <small>A distância entre o texto da lei e a operação real — o programa faz o que a lei nunca autorizou — é o argumento mais direto disponível e não requer formação jurídica para entender. Essas instituições podem avaliar a viabilidade de questionamento formal. <strong style="color:var(--amber)">Limite honesto:</strong> Não existe decisão do Supremo Tribunal Federal ou do Superior Tribunal de Justiça sobre reconhecimento facial em espaços públicos estaduais. O programa opera na zona de maior ambiguidade jurídica possível.</small>
+    </div>
+  </div>
+
+  <div class="right-item">
+    <span class="rbadge rb-doc">Documente</span>
+    <div class="right-text">
+      <strong>Registre se você foi abordado por esse sistema</strong>
+      <small>Anote: data, horário, local, nome e matrícula do policial, placa da viatura, o que foi dito. Casos documentados constroem o argumento empírico que falta — porque o sistema não registra seus próprios erros publicamente. <strong style="color:var(--amber)">Limite honesto:</strong> A subnotificação é sistêmica e intencional. Registrar não garante resultado. Mas a ausência de registros garante invisibilidade permanente.</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Baseado exclusivamente em documentos públicos verificáveis<br>
+  Lei Estadual 11.766/2022 · Diário Oficial MT · CNPJ público · SESP-MT · ANPD · CESeC · Rede de Observatórios da Segurança<br>
+  Sem afiliação política · Domínio público · Distribua livremente · Cuiabá, 2026<br>
+  <a href="index.html">← Página 1: O sistema</a> &nbsp;·&nbsp; <a href="pagina3.html">Página 3: Por que isso se repete →</a>
+</footer>
+
+<script>
+function toggleWave(h){h.parentElement.classList.toggle('open')}
+const bars=document.querySelectorAll('.bar-fill');
+const bo=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.width+'%';bo.unobserve(e.target)}})},{threshold:.2});
+bars.forEach(b=>bo.observe(b));
+const reveals=document.querySelectorAll('.reveal');
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:.08});
+reveals.forEach(r=>ro.observe(r));
+</script>
+</body>
+</html>

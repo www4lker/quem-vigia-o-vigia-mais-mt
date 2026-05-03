@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="Por que um sistema que não funciona continua crescendo? A teoria por trás da vigilância — e as tensões que ninguém resolve por você.">
+<title>Por que isso existe — Vigia Mais MT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111110;--bg2:#1a1918;--bg3:#222120;--text:#e8e3db;--muted:#888480;--red:#e03030;--amber:#e07820;--green:#3aaa6a;--border:#2e2c2a;--purple:#8b5cf6}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-weight:300;line-height:1.7;font-size:16px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.012) 2px,rgba(255,255,255,.012) 3px);pointer-events:none;z-index:0}
+section{position:relative;z-index:1}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(17,17,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.65rem 1.25rem;font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase}
+.nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+.nav a:hover{color:var(--text)}
+.nav-pages{display:flex;gap:1rem;align-items:center}
+.nav-cur{color:var(--red)!important}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 1.25rem 3rem;padding-top:3rem;position:relative;overflow:hidden}
+.hero-glyph{position:absolute;top:0;left:0;right:0;height:55%;display:flex;align-items:center;justify-content:center}
+.glyph-svg{width:min(240px,75vw);opacity:.05}
+.rec{position:absolute;top:4rem;right:1.25rem;display:flex;align-items:center;gap:.4rem;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+.rec-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:1rem}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,10vw,4.5rem);font-weight:900;line-height:.95;letter-spacing:-.01em;margin-bottom:1.5rem}
+.hero h1 .hl{color:var(--red)}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:38ch;margin-bottom:2rem;line-height:1.65}
+.scroll-hint{display:flex;align-items:center;gap:.5rem;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+.section{padding:3.5rem 1.25rem;border-top:1px solid var(--border)}
+.section-tag{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:.75rem}
+.section h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.9rem,7vw,3rem);line-height:1;margin-bottom:1.25rem}
+p{margin-bottom:1rem;max-width:64ch}
+p:last-child{margin-bottom:0}
+strong{font-weight:500}
+em{font-style:italic}
+
+.manifesto-line{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.5rem,5vw,2.2rem);font-weight:900;line-height:1.1;color:var(--text);margin:2rem 0 .5rem;letter-spacing:-.01em}
+.manifesto-line .hl{color:var(--red)}
+.manifesto-line .hl-amber{color:var(--amber)}
+
+.big-stat{background:var(--bg2);border:1px solid var(--border);border-left:4px solid var(--red);padding:1.5rem 1.25rem;margin:1.75rem 0}
+.big-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(3.5rem,14vw,6rem);line-height:1;color:var(--red)}
+.big-label{font-size:.85rem;color:var(--muted);margin-top:.3rem;line-height:1.45}
+
+.callout{border-left:3px solid var(--red);background:rgba(224,48,48,.06);padding:1.1rem 1.25rem;margin:1.75rem 0;font-size:.95rem;line-height:1.65}
+.callout-amber{border-left-color:var(--amber);background:rgba(224,120,32,.06)}
+.callout-purple{border-left-color:var(--purple);background:rgba(139,92,246,.06)}
+.callout-neutral{border-left-color:var(--muted);background:rgba(136,132,128,.06)}
+
+/* ── TENSÃO WIDGET ── */
+.tensao-wrap{margin:1.75rem 0}
+.tensao-header{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;text-align:center}
+.tensao-cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.tensao-col{background:var(--bg2);padding:1.1rem 1rem}
+.tensao-label{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+.tensao-label.reform{color:var(--amber)}
+.tensao-label.ruptura{color:var(--red)}
+.tensao-text{font-size:.83rem;color:var(--muted);line-height:1.6}
+.tensao-footer{background:var(--bg3);padding:.9rem 1rem;font-size:.82rem;color:var(--text);line-height:1.6;border:1px solid var(--border);border-top:none}
+
+/* ── CONCEITO CARD ── */
+.conceito-wrap{margin:1.75rem 0}
+.conceito{background:var(--bg2);border:1px solid var(--border);padding:1.25rem 1.1rem;margin-bottom:1px;position:relative}
+.conceito::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.conceito.c-red::before{background:var(--red)}
+.conceito.c-amber::before{background:var(--amber)}
+.conceito.c-purple::before{background:var(--purple)}
+.conceito.c-muted::before{background:var(--muted)}
+.conceito-titulo{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.15rem}
+.conceito-autores{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.conceito-simples{font-size:.95rem;color:var(--text);line-height:1.65;margin-bottom:.5rem}
+.conceito-aplicado{font-size:.83rem;color:var(--muted);line-height:1.6;padding-top:.5rem;border-top:1px solid var(--border)}
+
+/* ── COMPARAÇÃO HISTÓRICA ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin:1.75rem 0}
+.compare-col{background:var(--bg2);padding:1.1rem 1rem}
+.compare-era{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.compare-titulo{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.5rem}
+.compare-text{font-size:.83rem;line-height:1.6;color:var(--muted)}
+
+/* ── EXTRAÇÃO CHAIN ── */
+.chain{margin:1.75rem 0}
+.chain-item{display:flex;gap:.75rem;align-items:flex-start;padding:.85rem 0;border-bottom:1px solid var(--border)}
+.chain-item:last-child{border-bottom:none}
+.chain-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;color:var(--red);opacity:.4;line-height:1;flex-shrink:0;width:28px}
+.chain-body{flex:1}
+.chain-titulo{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.04em;margin-bottom:.2rem}
+.chain-text{font-size:.83rem;color:var(--muted);line-height:1.55}
+
+/* ── MANIFESTO FINAL ── */
+.manifesto-final{padding:3.5rem 1.25rem;border-top:2px solid var(--red)}
+.manifesto-final h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.2rem,8vw,3.5rem);line-height:.95;letter-spacing:-.01em;margin-bottom:2rem}
+.manifesto-final .hl{color:var(--red)}
+.mf-linha{font-size:.95rem;line-height:1.75;padding:1rem 0;border-bottom:1px solid var(--border);color:var(--text)}
+.mf-linha:last-child{border-bottom:none}
+.mf-linha strong{font-weight:500;color:var(--text)}
+
+footer{border-top:1px solid var(--border);padding:2rem 1.25rem;font-size:.72rem;color:var(--muted);line-height:2;font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+footer a{color:var(--muted);text-decoration:none}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:480px){
+  .tensao-cols{grid-template-columns:1fr}
+  .compare{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html">← Página 1</a>
+  <div class="nav-pages">
+    <a href="index.html">1</a>
+    <a href="pagina2.html">2</a>
+    <a href="#" class="nav-cur">3</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-glyph">
+    <svg class="glyph-svg" viewBox="0 0 240 200" fill="none">
+      <circle cx="120" cy="100" r="80" stroke="white" stroke-width="4"/>
+      <circle cx="120" cy="100" r="50" stroke="white" stroke-width="3" stroke-dasharray="8 6"/>
+      <circle cx="120" cy="100" r="20" stroke="white" stroke-width="3"/>
+      <line x1="40" y1="100" x2="200" y2="100" stroke="white" stroke-width="2" opacity=".3"/>
+      <line x1="120" y1="20" x2="120" y2="180" stroke="white" stroke-width="2" opacity=".3"/>
+    </svg>
+  </div>
+  <div class="rec"><span class="rec-dot"></span> Teoria e tensões</div>
+  <div class="hero-tag">Vigia Mais MT — Por que isso existe</div>
+  <h1>Um sistema que<br>não funciona<br>continua <span class="hl">crescendo.</span><br>Por quê?</h1>
+  <p class="hero-sub">Nas páginas 1 e 2 mostramos o que o sistema faz e a lei que o permite. Aqui vamos mais fundo — e vamos ser honestos sobre onde as respostas terminam e onde as tensões começam.</p>
+  <div class="scroll-hint">▼ &nbsp; continue lendo</div>
+</section>
+
+<!-- ══ SEÇÃO 1: O AVISO ══ -->
+<section class="section reveal">
+  <div class="section-tag">Antes de continuar — uma advertência necessária</div>
+  <h2>Esta página não resolve<br>o que apresenta.</h2>
+
+  <p>As páginas 1 e 2 trabalharam com fatos verificáveis: documentos públicos, dados do Diário Oficial, pesquisas com metodologia. Aqui entramos em outro território — o da interpretação estrutural. Diferentes pesquisadores, ativistas e teóricos que trabalham com vigilância, racismo e poder chegam a conclusões diferentes sobre o que o Vigia Mais MT significa e o que fazer com ele.</p>
+
+  <p>Vamos apresentar essas tensões sem hierarquizá-las. Não porque não tenhamos posições — mas porque a divergência é real e você merece avaliá-la.</p>
+
+  <div class="callout-neutral callout">Uma advertência metodológica: os conceitos teóricos desta página foram desenvolvidos principalmente na Europa e nos Estados Unidos, para analisar realidades que não são idênticas à de Cuiabá ou de Mato Grosso. Usamos essas ferramentas porque são úteis — não porque são perfeitas. Onde elas não encaixam, dizemos que não encaixam.</div>
+</section>
+
+<!-- ══ SEÇÃO 2: SEU ROSTO COMO MATÉRIA-PRIMA ══ -->
+<section class="section reveal">
+  <div class="section-tag">Conceito 1 — Acumulação por despossessão</div>
+  <h2>Seu rosto vale dinheiro.<br>Você não recebe nada.</h2>
+
+  <p>O economista David Harvey cunhou o conceito de <em>acumulação por despossessão</em> para descrever como o capitalismo contemporâneo cresceu não só produzindo coisas novas, mas tomando o que já existia e transformando em mercadoria. Terra comunal virou propriedade privada. Água pública virou concessão corporativa. Conhecimento ancestral virou patente.</p>
+
+  <p>Com dados biométricos, a lógica é a mesma. Seu rosto — que é seu, que sempre foi seu — é capturado, convertido em dados matemáticos, processado em servidores de uma empresa americana, integrado a um sistema gerenciado por uma empresa de Várzea Grande, alimentado por câmeras de uma empresa chinesa, e tudo isso com dinheiro público. Em nenhum momento você foi consultado. Em nenhum momento você recebeu algo em troca.</p>
+
+  <div class="chain reveal">
+    <div class="chain-item">
+      <div class="chain-n">01</div>
+      <div class="chain-body">
+        <div class="chain-titulo">Você passa pela câmera</div>
+        <div class="chain-text">Seu rosto é capturado. Nenhum custo para o sistema. Nenhum benefício para você que não seja prometido.</div>
+      </div>
+    </div>
+    <div class="chain-item">
+      <div class="chain-n">02</div>
+      <div class="chain-body">
+        <div class="chain-titulo">Hikvision (China) processa a imagem</div>
+        <div class="chain-text">A câmera converte seu rosto em dados. A Hikvision vende câmeras ao estado com tecnologia de reconhecimento facial embarcada. Cada câmera instalada é receita para a empresa.</div>
+      </div>
+    </div>
+    <div class="chain-item">
+      <div class="chain-n">03</div>
+      <div class="chain-body">
+        <div class="chain-titulo">FacePass (Várzea Grande) integra e processa</div>
+        <div class="chain-text">R$1.525.000 em contrato público. Capital social da empresa: R$5.000. A diferença entre esses dois números é o que o Estado transferiu de dinheiro público para uma rede societária privada pelo direito de usar os seus dados.</div>
+      </div>
+    </div>
+    <div class="chain-item">
+      <div class="chain-n">04</div>
+      <div class="chain-body">
+        <div class="chain-titulo">Amazon Web Services (EUA) armazena</div>
+        <div class="chain-text">Seus dados biométricos são processados em infraestrutura americana. A Amazon cobra pelo serviço. Você não escolheu isso. Não há tratado internacional que proteja esses dados especificamente.</div>
+      </div>
+    </div>
+    <div class="chain-item">
+      <div class="chain-n">05</div>
+      <div class="chain-body">
+        <div class="chain-titulo">SESP-MT centraliza tudo no CIOSP</div>
+        <div class="chain-text">O Estado acumula poder de vigilância sobre 142 municípios. Sem despesa orçamentária aparente. Sem votação legislativa específica. Sem auditoria dos resultados.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">O economista Evgeny Morozov descreve como empresas de tecnologia constroem o que chama de "cerca invisível de arame farpado" — transformando privacidade em mercadoria e o cidadão em fornecedor involuntário de matéria-prima. No Vigia Mais MT, quem constrói a cerca é o próprio Estado. Mas a lógica de extração é a mesma.</div>
+
+  <div class="callout-neutral callout" style="margin-top:.5rem">
+    <strong style="display:block;margin-bottom:.35rem;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)">Limite desse conceito</strong>
+    Harvey desenvolveu acumulação por despossessão pensando em terra e recursos naturais. Dados biométricos são diferentes: não são finitos, não se esgotam com o uso, e podem ser replicados infinitamente. Alguns pesquisadores argumentam que isso os torna mais perigosos — outros, que a analogia com extração tradicional distorce o fenômeno. A tensão existe e não vamos escondê-la.
+  </div>
+</section>
+
+<!-- ══ SEÇÃO 3: A VIGILÂNCIA MUDOU DE NATUREZA ══ -->
+<section class="section reveal">
+  <div class="section-tag">Conceito 2 — Do panóptico ao controle pós-panóptico</div>
+  <h2>Não é mais "te estão vendo".<br>É "te estão classificando."</h2>
+
+  <p>O filósofo Michel Foucault descreveu, nos anos 1970, como o poder moderno opera através da vigilância. Sua referência era o panóptico — uma arquitetura de prisão onde um único guarda pode observar todos os presos sem que eles saibam quando estão sendo observados. O efeito: os presos passam a se vigiar, internalizando o olhar do guarda.</p>
+
+  <p>A câmera de segurança clássica funciona assim. Você sabe que ela está lá. Você muda de comportamento porque pode estar sendo observado.</p>
+
+  <p>O reconhecimento facial com inteligência artificial é diferente em natureza, não só em grau.</p>
+
+  <div class="compare reveal">
+    <div class="compare-col">
+      <div class="compare-era">Vigilância tradicional</div>
+      <div class="compare-titulo">Você sabe que está sendo visto</div>
+      <div class="compare-text">A câmera registra. Alguém pode assistir. O poder opera pelo medo da observação. Você muda o que faz porque pode estar sendo observado.</div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-era">Reconhecimento facial algorítmico</div>
+      <div class="compare-titulo">Você não sabe como está sendo classificado</div>
+      <div class="compare-text">A câmera identifica, compara, pontua, alerta. O poder opera pela classificação opaca. Você não muda o que faz — porque nem sabe que foi categorizado como suspeito até a polícia chegar.</div>
+    </div>
+  </div>
+
+  <p>A pesquisadora Shoshana Zuboff chamou esse novo modelo de <em>capitalismo de vigilância</em> — um sistema onde dados comportamentais são extraídos e usados para prever e modificar comportamento. O Estado aprende com cada câmera, cada alerta, cada prisão, e o sistema se torna mais eficiente em classificar pessoas.</p>
+
+  <div class="manifesto-line">A diferença não é de <span class="hl">grau.</span><br>É de <span class="hl-amber">natureza.</span></div>
+
+  <p>Num regime de vigilância tradicional, você pode sair da câmera. Na vigilância algorítmica, o problema não é ser visto — é que os dados sobre você existem, circulam e produzem efeitos mesmo quando você não está mais na frente da câmera. Seu template biométrico — os dados matemáticos que descrevem seu rosto — continua em servidores da Amazon depois que você foi pra casa.</p>
+
+  <div class="callout-neutral callout">
+    <strong style="display:block;margin-bottom:.35rem;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)">Uma crítica interna — e honesta</strong>
+    Evgeny Morozov criticou Zuboff argumentando que sua análise trata o capitalismo de vigilância como um desvio do capitalismo "normal" — quando, para a tradição marxista, extração, exploração e controle sempre foram o núcleo do capitalismo, não a exceção. Essa não é uma disputa acadêmica menor: ela determina se o problema é consertar algumas empresas ou enfrentar uma lógica sistêmica. Não vamos resolver isso aqui.
+  </div>
+</section>
+
+<!-- ══ SEÇÃO 4: VIDAS BARATAS ══ -->
+<section class="section reveal">
+  <div class="section-tag">Conceito 3 — Vidas baratas e colonialidade</div>
+  <h2>Isso não é uma falha.<br>É o custo calculado.</h2>
+
+  <p>Os pesquisadores Raj Patel e Jason Moore desenvolveram o conceito de <em>vidas baratas</em> para descrever uma estratégia central do capitalismo histórico: certos grupos humanos são sistematicamente desvalorizados não por acidente, mas porque sua desvalorização reduz o custo de operação do sistema.</p>
+
+  <p>Aplicado à vigilância: quando um sistema de reconhecimento facial erra 10 a 100 vezes mais com rostos negros, e quando 90,5% das pessoas presas por esses sistemas no Brasil são negras, a pergunta não é "como corrigir o algoritmo". A pergunta é: por que esse erro é considerado aceitável?</p>
+
+  <div class="big-stat reveal">
+    <div class="big-num" style="color:var(--amber)">Aceitável.</div>
+    <div class="big-label">Essa é a palavra que o sistema usa implicitamente quando opera sem auditoria, sem relatório de impacto e sem responsabilização pelos erros. Um erro que custa pouco politicamente é um erro aceitável. E o custo político de um erro depende de quem paga por ele.</div>
+  </div>
+
+  <p>O filósofo camaronês Malcom Ferdinand, pensando a partir da tradição decolonial, argumenta que a constituição colonial da modernidade brasileira — construída sobre escravidão, desapossamento territorial e hierarquias raciais — não foi superada. Ela foi modernizada. As Leis de Vadiagem do século XIX usavam linguagem de ordem pública para controlar corpos negros recém-libertos. A Lei 11.766/2022 usa linguagem de "funções analíticas de inteligência artificial". O resultado documentado é o mesmo: 90% de presos negros.</p>
+
+  <div class="callout">Isso não é uma hipótese sobre intenção. Ninguém precisa ter planejado discriminar para que discriminação aconteça. Um sistema construído sem considerar o custo de errar sobre certos corpos vai errar mais sobre esses corpos — porque nunca foi otimizado para não errar sobre eles. O algoritmo não é racista porque seus criadores são racistas. Ele é racista porque foi treinado num mundo racista e implementado sem que ninguém fosse obrigado a medir o dano.</div>
+
+  <div class="callout-neutral callout" style="margin-top:.5rem">
+    <strong style="display:block;margin-bottom:.35rem;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)">Limite honesto desse argumento</strong>
+    A análise de "vidas baratas" e colonialidade é poderosa para descrever padrões históricos. Ela é mais fraca como ferramenta de ação imediata — porque nomear uma estrutura não necessariamente indica como transformá-la. E há pesquisadores que argumentam que enquadrar tudo como colonialidade pode obscurecer as especificidades do caso concreto e as possibilidades reais de intervenção. Esse debate continua aberto.
+  </div>
+</section>
+
+<!-- ══ SEÇÃO 5: A TENSÃO CENTRAL ══ -->
+<section class="section reveal">
+  <div class="section-tag">A divergência que não vamos resolver</div>
+  <h2>Reformar por dentro<br>ou questionar a lógica?</h2>
+
+  <p>Esta é a tensão mais importante desta página — e a mais honesta. Apresentamos as duas posições da forma mais forte possível para cada uma. Não vamos hierarquizar. Você decide.</p>
+
+  <div class="tensao-wrap reveal">
+    <div class="tensao-header">Duas posições sobre o que fazer</div>
+    <div class="tensao-cols">
+      <div class="tensao-col">
+        <div class="tensao-label reform">Posição 1 — Reforma institucional</div>
+        <div class="tensao-text">Os instrumentos legais existem e têm dentes. A ausência de RIPD, a contradição entre o que a FacePass declarou à ANPD e o que faz na prática, a reestruturação societária às vésperas do contrato — são irregularidades documentadas com base em fontes primárias públicas. Representações ao TCE, à ANPD e à Defensoria Pública podem forçar publicidade, suspender contratos e criar precedentes. Existem casos em que isso funcionou — a suspensão do reconhecimento facial na EBC por falta de RIPD é um exemplo real. Mudanças concretas são possíveis dentro do sistema, e desprezá-las é um luxo que as vítimas de falsos positivos não têm.</div>
+      </div>
+      <div class="tensao-col">
+        <div class="tensao-label ruptura">Posição 2 — Crítica sistêmica</div>
+        <div class="tensao-text">A ANPD, o TCE e os instrumentos regulatórios foram construídos dentro do mesmo sistema que produziu o problema. A lei foi redigida com cláusulas de imunidade preventivas. O modelo de financiamento externaliza custos para escapar de fiscalização. O TCE já emitiu nota elogiosa ao programa. Usar as ferramentas do sistema para reformar o sistema pode produzir resultados pontuais sem alterar a lógica que vai gerar o próximo programa igual. O problema não é a FacePass — é um modelo que entrega vigilância de populações a interesses privados, externaliza os riscos para quem tem menos poder e cresce sem debater democrático. Corrigir irregularidades contratuais não muda essa lógica.</div>
+      </div>
+    </div>
+    <div class="tensao-footer">Essas duas posições podem ser verdadeiras ao mesmo tempo. A reforma pode ser necessária e insuficiente simultaneamente. O que está fora de discussão: fazer nada não é uma posição neutra. A inação é uma escolha que beneficia o status quo.</div>
+  </div>
+</section>
+
+<!-- ══ SEÇÃO 6: O QUE A TEORIA NÃO RESOLVE ══ -->
+<section class="section reveal">
+  <div class="section-tag">Honestidade sobre as lacunas</div>
+  <h2>O que as teorias<br>não explicam.</h2>
+
+  <p>Seria desonesto usar estruturas teóricas como se elas dessem conta de tudo. Três lacunas precisam ser nomeadas.</p>
+
+  <div class="conceito-wrap">
+
+    <div class="conceito c-muted">
+      <div class="conceito-titulo">A teoria veio de outro lugar</div>
+      <div class="conceito-autores">Harvey, Zuboff, Moore/Patel, Ferdinand — Europa, EUA, academia global</div>
+      <div class="conceito-simples">As ferramentas teóricas que usamos nesta página foram construídas para analisar realidades europeias, norte-americanas e, no caso de Ferdinand, caribenhas. Cuiabá, Várzea Grande e o Cerrado têm especificidades que nenhuma dessas teorias endereça diretamente.</div>
+      <div class="conceito-aplicado">Isso não invalida o uso dessas ferramentas. Mas exige cuidado. Quando a teoria não encaixa na realidade local, a prioridade é a realidade local — não a teoria.</div>
+    </div>
+
+    <div class="conceito c-muted">
+      <div class="conceito-titulo">A teoria é melhor no diagnóstico do que na ação</div>
+      <div class="conceito-autores">Um problema comum da crítica estrutural</div>
+      <div class="conceito-simples">Dizer que o capitalismo de vigilância é a estrutura do problema não diz o que a mãe de um filho preso injustamente por falso positivo deve fazer amanhã de manhã. A análise sistêmica tem poder descritivo e analítico — mas não substitui estratégia concreta de ação.</div>
+      <div class="conceito-aplicado">A teoria e a prática regulatória precisam coexistir. Quem age dentro das instituições e quem questiona as instituições por fora podem ser aliados — não adversários.</div>
+    </div>
+
+    <div class="conceito c-muted">
+      <div class="conceito-titulo">Não sabemos o que o sistema aprende</div>
+      <div class="conceito-autores">Uma lacuna empírica real</div>
+      <div class="conceito-simples">As teorias de vigilância assumem que o sistema acumula poder ao longo do tempo. Mas no Vigia Mais MT específico, não temos dados sobre como o CIOSP usa os dados acumulados, se há cruzamento com outros bancos, ou se o sistema melhora ou piora sua precisão ao longo do tempo. Essas são perguntas empíricas sem resposta pública disponível.</div>
+      <div class="conceito-aplicado">A opacidade que criticamos no relatório OSINT se reproduz aqui: não podemos analisar o que não conseguimos ver.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ MANIFESTO FINAL ══ -->
+<section class="manifesto-final reveal">
+  <h2>O que você faz com<br>o que <span class="hl">sabe agora.</span></h2>
+
+  <div class="mf-linha">Você leu sobre câmeras que identificam seu rosto sem consentimento. Sobre 90% de presos negros. Sobre uma empresa de R$5.000 que recebeu R$1,5 milhão para tratar a biometria de todo o estado. Sobre uma lei que autorizou câmeras mas nunca votou reconhecimento facial. Sobre algoritmos treinados sem considerar o custo de errar sobre certos corpos.</div>
+
+  <div class="mf-linha"><strong>Isso não é informação abstrata.</strong> Acontece hoje, em Cuiabá, em Várzea Grande, em todos os 142 municípios do estado. O totem onde você escaneou esse QR code é parte desse sistema.</div>
+
+  <div class="mf-linha">Apresentamos tensões sem resolvê-las porque são tensões reais. Pesquisadores sérios discordam sobre se o problema é regulatório ou estrutural. Ativistas sérios discordam sobre se a reforma institucional avança ou legitima. Essa divergência não é fraqueza — é honestidade sobre a complexidade do que está em jogo.</div>
+
+  <div class="mf-linha"><strong>O que não está em disputa:</strong> o programa opera sem transparência, sem auditoria, sem RIPD publicado, com um algoritmo de viés desconhecido, administrado por uma rede societária opaca, financiado com dinheiro público, sobre populações que nunca foram consultadas. Isso é verificável. Está documentado. Está no Diário Oficial.</div>
+
+  <div class="mf-linha">Você pode pedir documentos via Lei de Acesso à Informação. Pode registrar abordagens que sofreu. Pode levar o argumento jurídico à Defensoria Pública ou à OAB. Pode questionar por que a Assembleia Legislativa nunca votou sobre reconhecimento facial. Pode simplesmente conversar com quem não sabe disso ainda.</div>
+
+  <div class="mf-linha" style="border-bottom:none;padding-bottom:0"><strong>O que fazer com isso é sua decisão.</strong> Não a nossa. Nós fizemos o que estava ao nosso alcance: pesquisa documental honesta, tensões nomeadas, limites reconhecidos. O resto pertence a você.</div>
+</section>
+
+<footer>
+  Fontes teóricas: Harvey (acumulação por despossessão) · Zuboff (capitalismo de vigilância) · Patel/Moore (vidas baratas) · Ferdinand (ecologia decolonial) · Morozov (crítica ao Big Data) · Foucault (genealogia da vigilância)<br>
+  Fontes empíricas: Diário Oficial MT · CNPJ público · SESP-MT · ANPD · NIST · CESeC · Rede de Observatórios da Segurança<br>
+  Sem afiliação política · Domínio público · Distribua livremente · Cuiabá, 2026<br>
+  <a href="index.html">← Página 1: O sistema</a> &nbsp;·&nbsp; <a href="pagina2.html">← Página 2: A lei</a>
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:.08});
+reveals.forEach(r=>ro.observe(r));
+</script>
+</body>
+</html>
