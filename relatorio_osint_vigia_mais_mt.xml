@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<relatorio_osint>
+
+  <metadados>
+    <titulo>Vigia Mais MT — Investigação de Arquitetura Contratual, Rede Societária e Riscos Regulatórios</titulo>
+    <data_compilacao>2026-05-03</data_compilacao>
+    <status>BASE FACTUAL CONSOLIDADA — apta para publicação responsável</status>
+    <lacunas_remanescentes>
+      <lacuna>Termo de Referência técnico do Pregão 001/2025/SESP-MT (especificações de FAR/FRR por grupo demográfico)</lacuna>
+      <lacuna>Contrato SESP-MT × Sentry/Multiway (instrumento não localizado em bases públicas)</lacuna>
+      <lacuna>QSA e sócios da Vilance Soluções Financeiras (56.305.753/0001-60)</lacuna>
+      <lacuna>Participações societárias cruzadas entre ODARA e Vilance</lacuna>
+    </lacunas_remanescentes>
+  </metadados>
+
+  <!-- ════════════════════════════════════════════════
+       BLOCO 1 — FONTES PRIMÁRIAS VERIFICADAS
+  ════════════════════════════════════════════════ -->
+  <fontes>
+    <fonte id="F01" tipo="edital_licitacao"
+           url="https://www.sesp.mt.gov.br/documents/4713378/17668646/EDITAL+PE+N%C2%BA+10+-+Registro+de+Pre%C3%A7o+05614.2022.pdf"
+           data="2022-06"
+           descricao="Pregão Eletrônico 10/2022/SESP-MT — objeto: hardware de videomonitoramento (câmeras Bullet, Speed Dome, OCR/LPR, switches, nobreaks, armários)"/>
+    <fonte id="F02" tipo="ata_registro_precos"
+           url="https://www.sesp.mt.gov.br/atas-de-registro-de-precos"
+           data="2022-06-26"
+           descricao="ARP 003/2022/SESP — fornecedora: Eletrônica Brasileira (Intelbras S.A.), três CNPJs. Preços unitários deduzidos de adesão municipal de Campos de Júlio."/>
+    <fonte id="F03" tipo="ata_registro_precos"
+           url="https://www.sesp.mt.gov.br/documents/d/sesp/arp-004-2025-iomat-pdf"
+           data="2025-04-09"
+           descricao="ARP 004/2025/SESP — Pregão 001/2025. Cinco empresas, seis lotes. Total R$10.382.970,00. Assinada 09/04/2025."/>
+    <fonte id="F04" tipo="diario_oficial"
+           url="https://www5.sefaz.mt.gov.br/documents/d/sesp/arp-n-004_2025-empresa-facepass-solucoes-de-acesso-ltda-pdf"
+           data="2025-04-10"
+           descricao="Publicação IOMAT, Diário Oficial nº 28.968, p. 242-243. Documento primário analisado integralmente."/>
+    <fonte id="F05" tipo="politica_privacidade"
+           url="https://facepassbrasil.com.br"
+           data="2025-07-03"
+           descricao="Política de Privacidade FacePass — última atualização 03/07/2025. Base legal declarada para dados biométricos: consentimento (Art. 9º, I LGPD). Operador técnico: AWS."/>
+    <fonte id="F06" tipo="cadastro_cnpj"
+           data="2026-04-12"
+           descricao="Dados cadastrais CNPJ 34.487.799/0001-04 (FacePass). Capital social R$5.000. QSA: Gil Marcel Gabilheri (sócio desde 02/2022), Fernando Bispo Lucas Alencar (sócio desde 02/2023), Marcos Machado Pereira (administrador desde 08/04/2025). Holding: ODARA Participações (entrou 08/04/2025)."/>
+    <fonte id="F07" tipo="cadastro_cnpj"
+           data="2026-04-12"
+           descricao="Dados cadastrais CNPJ 30.649.922/0001-95 (ODARA Participações e Investimentos Ltda). Capital social R$14.341.850. Fundada 07/06/2018. CNAE: holdings de instituições não-financeiras. Endereço: Av. Miguel Sutil 8344, Cuiabá/MT. Telefone: (65) 3028-7328."/>
+    <fonte id="F08" tipo="cadastro_cnpj"
+           data="2026-04-12"
+           descricao="Dados cadastrais CNPJ 56.305.753/0001-60 (Vilance Soluções Financeiras Ltda). Fundada 06/08/2024. CNAE: apoio administrativo. Compartilha e-mail de licitação com FacePass (licitacao@vilance.com.br)."/>
+    <fonte id="F09" tipo="aplicativo_oficial"
+           url="https://play.google.com/store/apps/details?id=br.com.sentry.vms.mt"
+           data="2024"
+           descricao="App 'Vigia Mais MT' no Google Play — desenvolvedor: Muralha Digital Sentry / MULTIWAY COMERCIO E REPRESENTACOES LTDA. Confirma Sentry/Multiway como fornecedora do VMS."/>
+    <fonte id="F10" tipo="dissertacao_academica"
+           url="https://repositorio.ufc.br/handle/riufc/79129"
+           data="2024-12"
+           descricao="Dissertação UFC — Antonio Luis dos Santos Filho. Avaliação do Vídeo-Polícia: Expansão (BA). Declaração institucional da SSP-BA via STELECOM: o programa 'não tem efeito direto com os índices de violência e criminalidade do estado'."/>
+    <fonte id="F11" tipo="relatorio_institucional"
+           url="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/radar-tecnologico-biometria-anpd-1.pdf"
+           data="2024-06"
+           descricao="Radar Tecnológico nº 2 — ANPD. Biometria e reconhecimento facial. Afirma competência interpretativa mesmo para atividades de segurança pública (art. 4º, III LGPD)."/>
+    <fonte id="F12" tipo="estudo_independente"
+           url="https://g1.globo.com/sp/sao-paulo/noticia/2025/08/01/reconhecimento-facial-do-smart-sampa-nao-reduziu-criminalidade-na-cidade-de-sp-diz-estudo.ghtml"
+           data="2025-08"
+           descricao="CESeC/Panóptico: Smart Sampa não reduziu indicadores de criminalidade. 82 detenções indevidas documentadas. Referência de eficácia nula para sistemas análogos."/>
+    <fonte id="F13" tipo="edital_licitacao"
+           url="https://www5.sefaz.mt.gov.br/documents/d/sesp/edital-pdf-3"
+           data="2025-01"
+           descricao="Edital Pregão 001/2025/SESP-MT. Valor estimado: R$76.672.170,00. Objeto inclui explicitamente 'solução de reconhecimento facial'."/>
+  </fontes>
+
+  <!-- ════════════════════════════════════════════════
+       BLOCO 2 — ARQUITETURA TÉCNICO-CONTRATUAL
+  ════════════════════════════════════════════════ -->
+  <arquitetura_tecnica>
+    <camada id="C1" nome="Hardware base" status="VERIFICADO" fonte="F01 F02">
+      <fornecedor>Intelbras S.A. (Eletrônica Brasileira)</fornecedor>
+      <instrumento>ARP 003/2022/SESP</instrumento>
+      <objeto>13.000 câmeras Bullet (R$876,15/un), 1.000 Speed Dome (R$3.000/un), 1.000 LPR/OCR (R$1.799/un), 2.000 switches (R$475/un)</objeto>
+      <valor_deduzido>≥ R$17,1 milhões (cálculo a partir de adesão municipal; valor global estadual não publicado explicitamente)</valor_deduzido>
+      <observacao>O TR de Campos de Júlio exige compatibilidade com "Software Sentry/Multiway já instalado no Estado" — indica que Sentry precedeu a ARP 003/2022.</observacao>
+    </camada>
+
+    <camada id="C2" nome="Hardware FR + LPR (2ª geração)" status="VERIFICADO" fonte="F03 F04">
+      <fornecedor item="001">Alerta Sistemas de Tecnologia e Soluções Ltda (São José/SC) — câmeras Bullet com reconhecimento facial, marca HIKVISION, 1.000 un a R$1.743/un = R$1.743.000</fornecedor>
+      <fornecedor item="003">EDS Comércio e Soluções Ltda (Campinas/SP) — câmeras LPR/OCR, marca HIKVISION, 1.000 un a R$1.760/un = R$1.760.000</fornecedor>
+      <alerta>A Hikvision consta na Entity List do Departamento de Comércio dos EUA desde novembro de 2019, por envolvimento em vigilância de uigures em Xinjiang. Empresa com participação direta do governo chinês.</alerta>
+    </camada>
+
+    <camada id="C3" nome="VMS / plataforma de gestão de imagens" status="VERIFICADO_SEM_CONTRATO_PUBLICO" fonte="F09">
+      <fornecedor>Sentry Sistemas / Multiway Comércio e Representações Ltda (Itatiba/SP)</fornecedor>
+      <instrumento>Contrato anterior a 2022 — não localizado em bases públicas da SESP-MT</instrumento>
+      <evidencias>App oficial "Vigia Mais MT" (Google Play/App Store) publicado pela Multiway; TR de Campos de Júlio exige compatibilidade com "Software Sentry já instalado no Estado"</evidencias>
+      <lacuna_critica>O instrumento contratual SESP × Multiway/Sentry não está indexado nas listas de ARPs ou contratos da SESP. Justifica LAI específica.</lacuna_critica>
+    </camada>
+
+    <camada id="C4" nome="Plataforma de reconhecimento facial" status="VERIFICADO" fonte="F03 F04 F05 F06">
+      <fornecedor>FacePass Soluções de Acesso Ltda (CNPJ 34.487.799/0001-04)</fornecedor>
+      <instrumento>ARP 004/2025/SESP — Item 007, 5.000 licenças (SV) a R$305,00/un = R$1.525.000</instrumento>
+      <marca_declarada>própria</marca_declarada>
+      <algoritmo>NÃO IDENTIFICADO — nem na ARP nem na política de privacidade. Motor pode ser embarcado Hikvision (Alerta Sistemas, item 001) ou plataforma FacePass própria, ou ambos.</algoritmo>
+      <infraestrutura_nuvem>Amazon Web Services (AWS) — declarado na política de privacidade, seção N.5</infraestrutura_nuvem>
+      <base_legal_declarada_anpd>Consentimento específico do titular (Art. 9º, I LGPD) — seção N.1 da política de privacidade</base_legal_declarada_anpd>
+      <contradicao>A base legal declarada à ANPD é consentimento. O uso no Vigia Mais MT captura biometria de qualquer pessoa que passe em câmeras públicas sem consentimento.</contradicao>
+    </camada>
+
+    <camada id="C5" nome="Infraestrutura física complementar" status="VERIFICADO" fonte="F03 F04">
+      <fornecedor item="005">L2 Comércio e Soluções Ltda (Araraquara/SP) — 3.000 nobreaks 15KVA (CR Energia) a R$588,33/un = R$1.764.990</fornecedor>
+      <fornecedor item="006">Multiseg Distribuidora S/A (Sinop/MT) — 3.000 armários outdoor (AZLINK) a R$1.196,66/un = R$3.589.980</fornecedor>
+    </camada>
+
+    <resumo_financeiro>
+      <arp id="ARP_003_2022" valor_minimo_deduzido="R$17.100.000" fornecedor_principal="Intelbras"/>
+      <arp id="ARP_004_2025" valor_total="R$10.382.970" pregao="001/2025/SESP"/>
+      <pregao_2025_estimativa id="PE_001_2025" valor_estimado="R$76.672.170" status="vencedores_parcialmente_identificados"/>
+      <total_minimo_verificado>R$27.482.970 (ARPs 003/2022 + 004/2025, valores verificáveis)</total_minimo_verificado>
+    </resumo_financeiro>
+  </arquitetura_tecnica>
+
+  <!-- ════════════════════════════════════════════════
+       BLOCO 3 — REDE SOCIETÁRIA
+  ════════════════════════════════════════════════ -->
+  <rede_societaria>
+
+    <entidade id="E1" cnpj="34.487.799/0001-04" nome="FacePass Soluções de Acesso Ltda" status="CONTRATADA">
+      <fundacao>09/08/2019</fundacao>
+      <capital_social>R$5.000,00</capital_social>
+      <endereco_cnpj>Av. Miguel Sutil, 8344, Ribeirão da Ponte, Cuiabá/MT</endereco_cnpj>
+      <endereco_arp>Av. Couto Magalhães, 1068, Sala 01, Várzea Grande/MT</endereco_arp>
+      <alerta_endereco>Dois municípios distintos — inconsistência documental entre CNPJ e ARP</alerta_endereco>
+      <core_business_declarado>Controle de acesso em eventos esportivos, shows, condomínios — empresa de ticketing</core_business_declarado>
+      <socios>
+        <socio nome="Gil Marcel Gabilheri" entrada="03/02/2022" qualificacao="Sócio" observacao="DPO declarado na política de privacidade — conflito de interesse estrutural"/>
+        <socio nome="Fernando Bispo Lucas Alencar" entrada="24/02/2023" qualificacao="Sócio"/>
+        <socio nome="Marcos Machado Pereira" entrada="08/04/2025" qualificacao="Administrador" alerta="Entra como administrador 24h antes da assinatura da ARP 004/2025. Sócio fundador da ODARA."/>
+        <socio nome="ODARA Participações e Investimentos Ltda" cnpj="30.649.922/0001-95" entrada="08/04/2025" qualificacao="Holding" alerta="Entra como sócia 24h antes da assinatura da ARP 004/2025."/>
+      </socios>
+      <representante_arp nome="Renato de Paiva Pereira" cpf_parcial="043.287.879-34" observacao="Sócio-administrador fundador da ODARA. Representa a FacePass na ARP 004/2025."/>
+    </entidade>
+
+    <entidade id="E2" cnpj="30.649.922/0001-95" nome="ODARA Participações e Investimentos Ltda" status="HOLDING_DA_CONTRATADA">
+      <fundacao>07/06/2018</fundacao>
+      <capital_social>R$14.341.850,00</capital_social>
+      <cnae_principal>Holdings de Instituições Não-Financeiras (64.62-0-00)</cnae_principal>
+      <endereco>Av. Miguel Sutil, 8344, Sala 01 Piso M, Ribeirão da Ponte, Cuiabá/MT</endereco>
+      <telefone>(65) 3028-7328</telefone>
+      <email>cadastro@ativacontabilidademt.com.br</email>
+      <coincidencia_com_facepass>Mesmo endereço (Av. Miguel Sutil 8344), mesmo telefone, mesmo e-mail da FacePass registrado no CNPJ</coincidencia_com_facepass>
+      <socios>
+        <socio nome="Ana Lucia Machado Pereira Reiners" entrada="07/06/2018" qualificacao="Sócio"/>
+        <socio nome="Marcos Machado Pereira" entrada="07/06/2018" qualificacao="Sócio" observacao="Entrou como Administrador na FacePass em 08/04/2025 — 24h antes da ARP"/>
+        <socio nome="Renato de Paiva Pereira Filho" entrada="07/06/2018" qualificacao="Sócio-Administrador"/>
+        <socio nome="Renato de Paiva Pereira" entrada="07/06/2018" qualificacao="Sócio-Administrador" observacao="Representou a FacePass na ARP 004/2025/SESP"/>
+        <socio nome="Elenice Machado Pereira" entrada="31/12/2025" qualificacao="Sócio"/>
+      </socios>
+    </entidade>
+
+    <entidade id="E3" cnpj="56.305.753/0001-60" nome="Vilance Soluções Financeiras Ltda" status="VINCULO_OPERACIONAL">
+      <fundacao>06/08/2024</fundacao>
+      <cnae_principal>Preparação de Documentos e Serviços Especializados de Apoio Administrativo</cnae_principal>
+      <observacao>Fundada 4 meses após início operacional do FR no Vigia Mais MT (abril/2024). Compartilha domínio de e-mail de licitação com FacePass (licitacao@vilance.com.br). CNAE incompatível com fornecimento de tecnologia de FR.</observacao>
+      <qsa_pendente>QSA não recuperado nesta rodada de pesquisa</qsa_pendente>
+    </entidade>
+
+    <conexoes_criticas>
+      <conexao tipo="identidade_pessoal">
+        Renato de Paiva Pereira é sócio-administrador fundador da ODARA (2018) E representante da FacePass na ARP 004/2025. A holding que controla a contratada é gerida pela mesma pessoa que assina o contrato público.
+      </conexao>
+      <conexao tipo="restructuracao_pre_contratual">
+        Em 08/04/2025 — exatamente 24 horas antes da assinatura da ARP 004/2025 — dois eventos simultâneos ocorrem: (1) Marcos Machado Pereira, sócio fundador da ODARA, entra como administrador da FacePass; (2) a própria ODARA entra como holding da FacePass. A restructuração societária foi executada especificamente às vésperas do contrato público.
+      </conexao>
+      <conexao tipo="compartilhamento_infraestrutural">
+        FacePass e ODARA compartilham endereço (Av. Miguel Sutil 8344, Cuiabá), telefone (65) 3028-7328 e e-mail de contato. São operacionalmente a mesma entidade em locais distintos.
+      </conexao>
+      <conexao tipo="incompatibilidade_porte_contrato">
+        FacePass tem capital social de R$5.000. O contrato firmado é de R$1.525.000 — 305 vezes o capital social. A capacidade econômico-financeira de suportar o contrato é fornecida pela ODARA (R$14,3M de capital), mas a ODARA entrou como sócia apenas 24h antes da assinatura.
+      </conexao>
+    </conexoes_criticas>
+
+  </rede_societaria>
+
+  <!-- ════════════════════════════════════════════════
+       BLOCO 4 — ANÁLISE REGULATÓRIA E JURÍDICA
+  ════════════════════════════════════════════════ -->
+  <analise_juridica>
+
+    <questao id="J1" tema="LGPD e exclusão de segurança pública" status="PARCIALMENTE_APLICAVEL">
+      <posicao_anpd fonte="F11">A exclusão do art. 4º, III não é absoluta. A ANPD afirma competência interpretativa mesmo para segurança pública e exige observância de devido processo, princípios gerais e direitos do titular. Bases legais não declaradas e ausência de RIPD são irregularidades mesmo no regime de exceção.</posicao_anpd>
+      <lacuna_legislativa>Lei específica prevista no art. 4º, §1º da LGPD não existe. PL 1515/2022 não progrediu. Zona de incerteza jurídica explorada pelo programa.</lacuna_legislativa>
+    </questao>
+
+    <questao id="J2" tema="Contradição LGPD interna à FacePass" status="IRREGULARIDADE_DOCUMENTADA">
+      <descricao>A FacePass declarou à ANPD (seção N.1 da política de privacidade) que trata dados biométricos com base em consentimento específico do titular (Art. 9º, I LGPD), para finalidades de "eventos esportivos e controle de acesso". O Vigia Mais MT captura dados biométricos de qualquer pessoa que transite em espaço público sem consentimento. A base legal real seria "convênio com autoridade estadual" (mencionado apenas na seção E.2, não na seção N). Há conflito entre base legal declarada à ANPD e uso real.</descricao>
+    </questao>
+
+    <questao id="J3" tema="RIPD — Relatório de Impacto à Proteção de Dados" status="AUSENTE">
+      <descricao>Nenhum RIPD foi publicado pela SESP-MT, pela FacePass ou pela Sentry para o Vigia Mais MT. A decisão trabalhista sobre a EBC estabeleceu precedente de que FR sem RIPD pode ser suspenso judicialmente. O processamento biométrico de populações urbanas inteiras em escala é tratamento de alto risco pela ANPD (Radar Tecnológico nº 2).</descricao>
+    </questao>
+
+    <questao id="J4" tema="Portaria MJSP 961/2025" status="PROVAVELMENTE_APLICAVEL">
+      <descricao>Portaria de 24/06/2025 veda FR em tempo real em espaços públicos, com exceções taxativas. O Vigia Mais MT opera integrado ao SINESP/INFOSEG — bases federais — o que provavelmente o coloca dentro do alcance da portaria independentemente de repasse financeiro direto. Vinculação não automática mas fortemente plausível.</descricao>
+    </questao>
+
+    <questao id="J5" tema="STF/STJ — ausência de tese vinculante" status="LACUNA_CONFIRMADA">
+      <descricao>Não existe tese vinculante do STF ou STJ sobre FR em espaços públicos. Tema 977 trata de celular apreendido (Art. 5º, XII CF) — objeto distinto. Não há ADPF, ADI ou ACP nacional sobre programas estaduais de FR. O Vigia Mais MT opera em zona de máxima ambiguidade jurídica.</descricao>
+    </questao>
+
+    <questao id="J6" tema="Hikvision e geopolítica de dados" status="RISCO_DOCUMENTADO">
+      <descricao>As câmeras com FR embarcado (item 001, Alerta Sistemas) são marca Hikvision. A Hikvision está na Entity List dos EUA desde 2019 por fornecer tecnologia de vigilância usada pelo governo chinês para rastrear minorias étnicas. A infraestrutura de FR do Vigia Mais MT utiliza hardware de empresa com histórico documentado de uso em vigilância racializada em nível internacional. Os dados biométricos são transmitidos para processamento em AWS — infraestrutura americana.</descricao>
+    </questao>
+
+  </analise_juridica>
+
+  <!-- ════════════════════════════════════════════════
+       BLOCO 5 — EVIDÊNCIAS DE RISCO EMPÍRICO
+  ════════════════════════════════════════════════ -->
+  <riscos_empiricos>
+
+    <risco id="R1" tema="Viés racial — evidência brasileira" forca="FORTE">
+      <fontes>UFBA 2024 (Almeida Júnior), Rede de Observatórios/CESeC 2019, NISTIR 8280 (2019), Gender Shades 2018</fontes>
+      <achado_central>90,5% das pessoas presas por FR no Brasil em 2019 eram negras (Rede de Observatórios, 151 prisões monitoradas em 5 estados). Estudo UFBA 2024 encontrou relação causal entre ser preto/pardo ou mulher e taxa de erro de detecção em sistema operacional brasileiro real. NIST: falsos positivos 10-100x maiores para afro-americanos vs. caucasianos em reconhecimento 1:N — exatamente a modalidade usada em vigilância pública.</achado_central>
+      <aplicabilidade_vigia_mais_mt>O algoritmo da FacePass não foi submetido ao NIST FRVT. Não há estudo de viés demográfico para o sistema específico. A ausência de dados não é evidência de ausência de viés — é ausência de auditoria.</aplicabilidade_vigia_mais_mt>
+    </risco>
+
+    <risco id="R2" tema="Prisões indevidas — padrão nacional documentado" forca="FORTE">
+      <casos_documentados>
+        <caso estado="RJ" ano="2019" descricao="Mulher abordada em Copacabana — sistema apontou similaridade com 'Maria Leda', que estava presa desde 2015. Falha de integração de bases + FR."/>
+        <caso estado="SP" ano="2025" descricao="Aposentado de 80 anos detido no Smart Sampa (UBS). Caso documentado por LAPIN/Peregum."/>
+        <caso estado="SE" ano="2024-2025" descricao="Taislaine Santos — confundida duas vezes como procurada na mesma festa."/>
+        <caso estado="RJ" ano="2023-2025" descricao="Daiane de Sousa Mello — servidora pública confundida com foragida em evento sobre igualdade racial."/>
+      </casos_documentados>
+      <stj>Em um ano, o STJ cassou 78 decisões baseadas em reconhecimento facial. 83% das vítimas de erro identificadas pela Defensoria-RJ eram negras.</stj>
+      <nota>Não foram localizados casos documentados especificamente do Vigia Mais MT — ausência consistente com subnotificação sistêmica, não necessariamente com ausência de erros.</nota>
+    </risco>
+
+    <risco id="R3" tema="Eficácia — ausência de evidência independente" forca="FORTE">
+      <balanco_oficial_sesp>jan/2025–mar/2026: 258 prisões totais — 107 por FR (41%), 151 por OCR (59%). Fonte: SESP/CIOSP, autodeclarado.</balanco_oficial_sesp>
+      <avaliacao_independente>INEXISTENTE para o Vigia Mais MT. TCE-MT emitiu nota recomendando adesão — postura promocional, não fiscalizatória.</avaliacao_independente>
+      <paralelos>Smart Sampa (SP): sem redução mensurável de criminalidade (CESeC 2025, método comparativo). Bahia: SSP-BA declarou que PVPE "não tem efeito direto com os índices de violência e criminalidade do estado" (dissertação UFC 2024). Bahia (Intercept 2021): bairros periféricos com câmeras tiveram aumento de crimes contra patrimônio.</paralelos>
+      <declaracao_institucional>A própria SSP-BA reconheceu em avaliação acadêmica que o programa não reduz criminalidade diretamente — única declaração institucional verificada sobre eficácia em programa análogo.</declaracao_institucional>
+    </risco>
+
+    <risco id="R4" tema="Opacidade estrutural" forca="FORTE">
+      <descricao>O programa não publica: algoritmo de FR, base de treinamento, threshold operacional, taxa de alertas totais gerados, taxa de falsos positivos, número de abordagens que não resultaram em prisão, critérios de definição de "área crítica", RIPD, auditoria de qualquer natureza. A opacidade é total e sistêmica — identificada pelo CESeC como padrão nacional.</descricao>
+    </risco>
+
+  </riscos_empiricos>
+
+  <!-- ════════════════════════════════════════════════
+       BLOCO 6 — ANÁLISE CONSOLIDADA
+  ════════════════════════════════════════════════ -->
+  <analise>
+
+    <insight id="I1" categoria="estrutura_contratual">
+      O Vigia Mais MT foi construído em camadas contratuais sobrepostas: hardware base (Intelbras, 2022) → VMS (Sentry/Multiway, contrato não público) → hardware FR (Hikvision via Alerta Sistemas, 2025) → plataforma FR (FacePass, 2025). Cada camada tem fornecedor distinto, instrumento distinto e grau de transparência diferente. A arquitetura fragmentada dificulta auditoria e distribui responsabilidade de modo a ninguém responder pelo sistema como um todo.
+    </insight>
+
+    <insight id="I2" categoria="rede_societaria">
+      A empresa contratada para o componente mais sensível do programa (reconhecimento facial, dados biométricos da população) tem capital social de R$5.000, foi restructurada societariamente 24 horas antes do contrato, e é controlada por uma holding cujo sócio-administrador assinou o próprio contrato como representante da contratada. A ODARA tem 2.868 vezes mais capital que a FacePass. O contrato foi, na prática, firmado com a ODARA — mas a licitação foi com a FacePass.
+    </insight>
+
+    <insight id="I3" categoria="contradição_lgpd">
+      A FacePass declarou à ANPD que trata dados biométricos com base em consentimento específico para eventos esportivos. O contrato com o Estado de Mato Grosso a coloca capturando biometria de população não-consentida em espaço público para fins de segurança. Há incompatibilidade entre a base legal declarada ao regulador e o uso real — documentada em fonte primária (política de privacidade da própria empresa).
+    </insight>
+
+    <insight id="I4" categoria="geopolitica_dados">
+      O hardware de FR é Hikvision (origem chinesa, Entity List dos EUA). O processamento biométrico ocorre em AWS (infraestrutura americana). As imagens são centralizadas no CIOSP em Cuiabá. Os dados biométricos da população de Mato Grosso transitam entre hardware de empresa chinesa com histórico de vigilância racializada e nuvem americana — sem tratado internacional de proteção de dados que cubra esse fluxo transfronteiriço.
+    </insight>
+
+    <insight id="I5" categoria="eficacia_vs_risco">
+      A assimetria evidencial é estrutural: há forte evidência empírica de riscos (viés racial documentado, prisões indevidas sistêmicas, ausência de RIPD, contradição regulatória), e ausência total de evidência independente de benefícios mensuráveis em redução de criminalidade. O próprio análogo mais próximo — SSP-BA — admitiu institucionalmente que o sistema não tem efeito direto na criminalidade. O Vigia Mais MT opera sem ônus da prova sobre eficácia.
+    </insight>
+
+  </analise>
+
+  <!-- ════════════════════════════════════════════════
+       BLOCO 7 — CONCLUSÃO E PRÓXIMOS PASSOS
+  ════════════════════════════════════════════════ -->
+  <conclusao>
+    O Vigia Mais MT é um programa de vigilância em massa cujo componente mais sensível — reconhecimento facial biométrico de espaços públicos — foi contratado com uma empresa de R$5.000 de capital social, restructurada societariamente 24 horas antes do contrato, declarando à ANPD uma base legal (consentimento) incompatível com o uso real, sem RIPD publicado, utilizando hardware de empresa chinesa com histórico de vigilância racializada, processando dados em nuvem americana, sem auditoria de viés demográfico, sem avaliação independente de eficácia, e sem tese judicial vinculante que legitime o uso. O argumento público mais rigoroso não é "o programa é ilegal" — é que o programa opera em opacidade total em relação a exigências regulatórias verificáveis, enquanto evidência nacional consistente demonstra que sistemas análogos produzem erros concentrados em pessoas negras e não reduzem criminalidade mensurável.
+  </conclusao>
+
+  <proximos_passos>
+    <passo prioridade="1" tipo="lai">LAI à SESP-MT: instrumento contratual SESP × Sentry/Multiway (número, objeto, valor, vigência) + Termo de Referência técnico do Pregão 001/2025 (especificações FAR/FRR, requisitos de precisão por grupo demográfico)</passo>
+    <passo prioridade="2" tipo="regulatorio">Representação à ANPD: contradição entre base legal declarada pela FacePass (consentimento, seção N.1 da política de privacidade) e uso real sem consentimento no Vigia Mais MT. Solicitar exigência de RIPD.</passo>
+    <passo prioridade="3" tipo="societario">Consulta ao QSA da Vilance Soluções Financeiras (56.305.753/0001-60) na Junta Comercial de MT + verificação de participações societárias cruzadas entre ODARA e Vilance + análise de possível impedimento licitatório por grupo econômico.</passo>
+    <passo prioridade="4" tipo="tce">Representação ao TCE-MT: questionamento sobre capacidade econômico-financeira da FacePass (R$5.000 de capital) para contrato de R$1.525.000 + reestruturação societária às vésperas da assinatura + gap de 5.000 câmeras entre entregues e operacionais sem auditoria.</passo>
+    <passo prioridade="5" tipo="publicacao">Publicação do site vigiamaiscameras.com.br (ou subdomínio walker.eco.br) com versão acessível da análise, QR codes nos totens, e formulário de registro de abordagens para documentação de falsos positivos.</passo>
+  </proximos_passos>
+
+</relatorio_osint>
